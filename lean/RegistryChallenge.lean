@@ -15,17 +15,21 @@ Section 5.1 of *The projective Lichnerowicz--Obata conjecture holds in every sig
 (Dave Goel):
 
 - `section_5_1_divided_difference_and_rmax2_blowup` (Section 5.1):
-  1. Levi-Civita ODE integration `F(t) = a (1 - t)^{-C} t^{1 + r + C}` on `(0, 1)`;
-  2. Constant equality `aᵢ = aⱼ` from bounded weighted divided differences on `U_r`;
-  3. Strict exponent bounds `-2 < C < 1 - r` forcing `r = 2` and `-2 < C < -1`, as consequences
-     of the hypothesis that the common-profile divided difference tends to zero along every
-     ordered scaling ray into `0` and into `1`;
-  4. Algebraic identity equating the explicit real-valued curvature formulas
-     `diagMetricNegGaussCurv` and `rmax2CurvEig` (whose geometric interpretation as Gaussian
-     curvature `-K_h` uses the standard coordinate formula for a smooth nondegenerate metric);
-  5. Two-step Rolle trapezoid-rule remainder `rmax2CurvEig F ρ₁ ρ₂ = F'''(ξ) / 24` for `C³` `F`;
-  6. Unboundedness of the explicit curvature formula `|rmax2CurvEig (lcProfile a C 2) ρ₁ ρ₂|` on
-     `0 < ρ₁ < ρ₂ < 1`.
+  1. Levi-Civita ODE integration: for every `r`, `C`, and nonvanishing `F` satisfying the ODE on
+     `(0, 1)`, there exists `a ≠ 0` with `F(t) = a (1 - t)^{-C} t^{1 + r + C}` on `(0, 1)`;
+  2. Constant equality `aᵢ = aⱼ` for all `i, j` from a uniform bound on weighted divided
+     differences `|divDiffSum (fun i => lcProfile (a i) C r) ρ| ≤ B` over `U_r`;
+  3. For every `r ≥ 2` and `a ≠ 0`, strict exponent bounds `-2 < C < 1 - r` forcing `r = 2` and
+     `-2 < C < -1`, as consequences of the hypothesis that `uniformDivDiff (lcProfile a C r)`
+     tends to zero along every ordered scaling ray into `0⁺` and into `1⁻`;
+  4. For every `F` and `ρ₁ ≠ ρ₂` with `F ρ₁ ≠ 0` and `F ρ₂ ≠ 0`, the algebraic identity equating
+     the explicit real-valued curvature formulas `diagMetricNegGaussCurv` and `rmax2CurvEig`
+     (whose geometric interpretation as Gaussian curvature `-K_h` uses the standard coordinate
+     formula for a smooth nondegenerate metric);
+  5. Two-step Rolle trapezoid-rule remainder `rmax2CurvEig F ρ₁ ρ₂ = F'''(ξ) / 24` for `ρ₁ < ρ₂`
+     and `F` that is `C³` on `[ρ₁, ρ₂]`;
+  6. For every `a ≠ 0` and `-2 < C < -1`, unboundedness of the explicit curvature formula
+     `|rmax2CurvEig (lcProfile a C 2) ρ₁ ρ₂|` on `0 < ρ₁ < ρ₂ < 1`.
 -/
 
 @[expose] public section
@@ -68,10 +72,13 @@ noncomputable def diagMetricNegGaussCurv (E G E₁ E₂ G₁ G₂ : ℝ) : ℝ :
 
 /-! ### Target Theorem (Section 5.1 Divided-Difference Rigidity & Curvature-Formula Blowup) -/
 
-/-- **Section 5.1** (Levi-Civita ODE integration, constant equality `a₁ = ... = a_r`,
-strict exponent bounds `-2 < C < 1 - r` and `r = 2` from ordered scaling-ray endpoint-vanishing
-hypotheses at `0` and `1`, explicit real-valued `r = 2` curvature-formula identity, two-step
-Rolle remainder `F'''(ξ)/24`, and unboundedness of the explicit curvature formula on `U₂`). -/
+/-- **Section 5.1** (Levi-Civita ODE integration for nonvanishing `F` on `(0, 1)`, constant
+equality `a₁ = ... = a_r` from simplex-bounded weighted divided differences, strict exponent
+bounds `-2 < C < 1 - r` and `r = 2` for `r ≥ 2` and `a ≠ 0` under ordered scaling-ray
+endpoint-vanishing hypotheses at `0` and `1`, explicit real-valued `r = 2` curvature-formula
+identity for `ρ₁ ≠ ρ₂` and `F ρ₁, F ρ₂ ≠ 0`, two-step Rolle remainder `F'''(ξ)/24` for `C³`
+`F` on `[ρ₁, ρ₂]`, and unboundedness of the explicit curvature formula on `U₂` for `a ≠ 0`,
+`-2 < C < -1`). -/
 theorem section_5_1_divided_difference_and_rmax2_blowup :
   (∀ (r : ℕ) (C : ℝ) (F : ℝ → ℝ),
     (∀ t ∈ Set.Ioo (0 : ℝ) 1, F t ≠ 0 ∧
