@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "ProjectiveLO",
+  "theorem_names": [
+    "ProjectiveLO.Paper.theorem_1_2_sharpness",
+    "ProjectiveLO.Paper.proposition_1_5_noncompact",
+    "ProjectiveLO.Paper.proposition_6_1_vsi_all_orders",
+    "ProjectiveLO.Paper.proposition_6_1_smooth_base",
+    "ProjectiveLO.Paper.proposition_6_1_nabla_lambda",
+    "ProjectiveLO.Paper.proposition_6_1_k4_weyl",
+    "ProjectiveLO.Paper.lemma_2_1_canonical_reduction",
+    "ProjectiveLO.Paper.lemma_3_1_spectral_riccati_and_bezout",
+    "ProjectiveLO.Paper.theorem_4_2_and_4_3_single_block_max_principle",
+    "ProjectiveLO.Paper.section_5_1_divided_difference_and_rmax2_blowup",
+    "ProjectiveLO.Paper.section_5_2_volume_lock_and_hermite_mobius_and_gallot_tanno",
+    "ProjectiveLO.Paper.proposition_1_4_lorentzian_surface_core",
+    "ProjectiveLO.Paper.theorem_1_1_main",
+    "ProjectiveLO.Paper.corollary_1_3_groups"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,74 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+import ProjectiveLO.Paper.Theorems
+
+@[expose] public section
+
+namespace ProjectiveLORegistry
+
+/-! ### Levi-Civita Normal Form, Divided Differences & `r_max = 2` Curvature Definitions (Section 5.1) -/
+
+def OpenSimplex (r : ℕ) : Set (Fin r → ℝ) :=
+  {ρ | (∀ i : Fin r, 0 < ρ i ∧ ρ i < 1) ∧ StrictMono ρ}
+
+def piProd {r : ℕ} (ρ : Fin r → ℝ) (i : Fin r) : ℝ :=
+  ∏ j ∈ Finset.univ.erase i, (ρ i - ρ j)
+
+noncomputable def divDiffSum {r : ℕ} (F : Fin r → ℝ → ℝ) (ρ : Fin r → ℝ) : ℝ :=
+  ∑ i : Fin r, F i (ρ i) / piProd ρ i
+
+noncomputable def uniformDivDiff {r : ℕ} (F : ℝ → ℝ) (ρ : Fin r → ℝ) : ℝ :=
+  ∑ i : Fin r, F (ρ i) / piProd ρ i
+
+noncomputable def lcProfile (a C : ℝ) (r : ℕ) (t : ℝ) : ℝ :=
+  a * (1 - t) ^ (-C) * t ^ ((1 + (r : ℝ)) + C)
+
+noncomputable def rmax2CurvEig (F : ℝ → ℝ) (ρ₁ ρ₂ : ℝ) : ℝ :=
+  (1 / (2 * (ρ₁ - ρ₂) ^ 3)) *
+    (((ρ₁ - ρ₂) / 2) * (deriv F ρ₁ + deriv F ρ₂) - (F ρ₁ - F ρ₂))
+
+noncomputable def diagMetricNegGaussCurv (E G E₁ E₂ G₁ G₂ : ℝ) : ℝ :=
+  -(E₁ * G₁ + E₂ ^ 2) / (4 * E ^ 2 * G) - (G₁ ^ 2 + E₂ * G₂) / (4 * E * G ^ 2)
+
+/-! ### Proved Target Theorem (Section 5.1 Unconditional Divided-Difference Rigidity & Curvature Blowup) -/
+
+theorem section_5_1_divided_difference_and_rmax2_blowup :
+  (∀ (r : ℕ) (C : ℝ) (F : ℝ → ℝ),
+    (∀ t ∈ Set.Ioo (0 : ℝ) 1, F t ≠ 0 ∧
+      HasDerivAt F (F t * (((1 + (r : ℝ) + C) / t) + C / (1 - t))) t) →
+    ∃ a : ℝ, a ≠ 0 ∧ ∀ t ∈ Set.Ioo (0 : ℝ) 1, F t = lcProfile a C r t) ∧
+  (∀ (r : ℕ) (C : ℝ) (a : Fin r → ℝ),
+    (∃ B : ℝ, ∀ ρ ∈ OpenSimplex r, |divDiffSum (fun i => lcProfile (a i) C r) ρ| ≤ B) →
+    ∀ i j : Fin r, a i = a j) ∧
+  (∀ (r : ℕ) (a C : ℝ), 2 ≤ r → a ≠ 0 →
+    (∀ c : Fin r → ℝ, (∀ i, 0 < c i) → StrictMono c →
+      Filter.Tendsto
+        (fun ε : ℝ => uniformDivDiff (lcProfile a C r) (fun i => ε * c i))
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)) →
+    (∀ c : Fin r → ℝ, (∀ i, 0 < c i) → StrictMono c →
+      Filter.Tendsto
+        (fun ε : ℝ => uniformDivDiff (lcProfile a C r) (fun i => 1 - ε * c (Fin.rev i)))
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)) →
+    -2 < C ∧ C < 1 - (r : ℝ) ∧ r = 2) ∧
+  (∀ (F : ℝ → ℝ) (ρ₁ ρ₂ : ℝ), ρ₁ ≠ ρ₂ → F ρ₁ ≠ 0 → F ρ₂ ≠ 0 →
+    let E := (ρ₁ - ρ₂) / F ρ₁
+    let G := -(ρ₁ - ρ₂) / F ρ₂
+    let E₁ := (F ρ₁ - (ρ₁ - ρ₂) * deriv F ρ₁) / (F ρ₁) ^ 2
+    let E₂ := -1 / F ρ₁
+    let G₁ := -1 / F ρ₂
+    let G₂ := (F ρ₂ + (ρ₁ - ρ₂) * deriv F ρ₂) / (F ρ₂) ^ 2
+    diagMetricNegGaussCurv E G E₁ E₂ G₁ G₂ = rmax2CurvEig F ρ₁ ρ₂) ∧
+  (∀ (F : ℝ → ℝ) (ρ₁ ρ₂ : ℝ), ρ₁ < ρ₂ → (∀ t ∈ Set.Icc ρ₁ ρ₂, ContDiffAt ℝ 3 F t) →
+    ∃ ξ ∈ Set.Ioo ρ₁ ρ₂, rmax2CurvEig F ρ₁ ρ₂ = iteratedDeriv 3 F ξ / 24) ∧
+  (∀ (a C : ℝ), a ≠ 0 → -2 < C → C < -1 →
+    ∀ B : ℝ, ∃ ρ₁ ρ₂ : ℝ, 0 < ρ₁ ∧ ρ₁ < ρ₂ ∧ ρ₂ < 1 ∧
+      B < |rmax2CurvEig (lcProfile a C 2) ρ₁ ρ₂|) :=
+  ProjectiveLO.Paper.section_5_1_divided_difference_and_rmax2_blowup
+
+end ProjectiveLORegistry
