@@ -1,12 +1,12 @@
 # The projective Lichnerowicz–Obata conjecture holds in every signature
 
 **Author:** Dave Goel  
-**First version:** December 5, 2026 (23 pages)  
-**Lean 4 formalization & Palomar registration:** `v2.00` (December 6, 2026; `PALOMAR-2026-12-06-000073` v1)
+**Version:** 2.00 (December 6, 2026; First version: December 5, 2026; 23 pages)  
+**Lean 4 formalization & Palomar registration:** [`v2.00`](https://github.com/david44hello/paper_projective-lichnerowicz-obata/tree/v2.00/lean) (`PALOMAR-2026-12-06-000073` v1)
 
 ## Abstract
 
-The classical projective Lichnerowicz–Obata conjecture asks whether a closed pseudo-Riemannian manifold can admit a continuous family of non-affine projective symmetries without having constant sectional curvature (positive in the Riemannian case). Following Matveev's resolution of the Riemannian case and the Lorentzian theorem of Bolsinov, Matveev, and Rosemann, higher indefinite signatures (p, q) (p, q ≥ 2) remained open. Here we settle the closed-manifold projective Lichnerowicz–Obata conjecture in its affine form in every indefinite signature (p, q) (p, q ≥ 1): on any closed connected smooth indefinite manifold, every projective vector field is affine (with no constant-curvature exception and no completeness, orientability, analyticity, or curvature hypotheses). This contrasts sharply with the conformal Lichnerowicz conjecture, which Frances disproved for all p, q ≥ 2. We also establish complete sharpness: while affine fields on closed Lorentzian surfaces are Killing, extending the 3-dimensional Lorentzian Heisenberg construction of Boubel and Mounoud produces closed non-flat manifolds with non-Killing affine flows in every indefinite signature of dimension n ≥ 3, and compactness is necessary even for complete projective flows. Geometrically, we prove that every single-block metric for a non-constant real Jordan block of size k ≥ 4 of the Sinjukov endomorphism has vanishing scalar curvature invariants to all orders, explaining why curvature-based methods stalled. We bypass curvature invariants via a short maximum principle on compact spectral level sets, which also yields a standalone rigidity obstruction for arbitrary pairs of projectively equivalent metrics without symmetry assumptions.
+The classical projective Lichnerowicz–Obata conjecture asks whether a closed pseudo-Riemannian manifold can admit a continuous family of non-affine projective symmetries without having constant sectional curvature (positive in the Riemannian case). Following Matveev's resolution of the Riemannian case and the Lorentzian theorem of Bolsinov, Matveev, and Rosemann, higher indefinite signatures (p, q) (p, q ≥ 2) remained open. We prove the closed-manifold projective Lichnerowicz–Obata conjecture in every indefinite signature. Specifically, on any closed connected smooth indefinite manifold (M^n, g) (p, q ≥ 1), every projective vector field is affine, with no constant-curvature exception and no completeness, orientability, analyticity, or curvature hypotheses. This contrasts sharply with the conformal Lichnerowicz conjecture, which Frances disproved for all p, q ≥ 2. We also establish complete sharpness: while affine fields on closed Lorentzian surfaces are Killing, extending the 3-dimensional Lorentzian Heisenberg construction of Boubel and Mounoud produces closed non-flat manifolds with non-Killing affine flows in every indefinite signature of dimension n ≥ 3, and compactness is necessary even for complete projective flows. Geometrically, we prove that every single-block metric for a non-constant real Jordan block of size k ≥ 4 of the Sinjukov endomorphism has vanishing scalar curvature invariants to all orders, explaining why curvature-based methods stalled, and we bypass them via a maximum principle on compact spectral level sets that also yields a standalone rigidity obstruction without symmetry assumptions. The core divided-difference and curvature-blowup obstructions, sharpness constructions, and vanishing-scalar-invariant obstruction are verified in Lean.
 
 ## Lean 4 Formalization & Palomar Registration
 
@@ -17,8 +17,8 @@ The classical projective Lichnerowicz–Obata conjecture asks whether a closed p
 
 ## Contents
 
-- `Goel_projective_lichnerowicz_obata_every_signature.pdf` — standalone focused paper (version 1.00, 23 pages; Hexagon https://hexagonmath.org/2612.00545, Zenodo https://doi.org/10.5281/zenodo.24884424).
-- `projective_lichnerowicz_obata.tex` — self-contained LaTeX source (version 1.00; all TikZ/pgfplots figures inlined).
+- `Goel_projective_lichnerowicz_obata_every_signature.pdf` — standalone focused paper (version 2.00, 23 pages; Hexagon https://hexagonmath.org/2612.00545, Zenodo v2.00 https://doi.org/10.5281/zenodo.24909320, all versions https://doi.org/10.5281/zenodo.24884424).
+- `projective_lichnerowicz_obata.tex` — self-contained LaTeX source (version 2.00; all TikZ/pgfplots figures inlined).
 - `lean/` — Lean 4 formalization, Palomar registry challenge/solution pair (`RegistryChallenge.lean`, `RegistrySolution.lean`, `formalization.yaml`), and verification scripts.
 - `comparator/` — full 14-target `lake comparator` challenge and configuration.
 - `LICENSE` and `NOTICE` — Apache License 2.0 (applies to repository code, Lean 4 formalization, and comparator infrastructure).

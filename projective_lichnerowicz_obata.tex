@@ -76,6 +76,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
@@ -90,23 +91,23 @@
 
 \title[Projective Lichnerowicz--Obata in every signature]{The projective Lichnerowicz--Obata conjecture\\ holds in every signature}
 \author{Dave Goel}
-\dedicatory{\upshape\footnotesize First version: December 5, 2026. This version: December 5, 2026.}
+\dedicatory{\upshape\footnotesize First version: December 5, 2026. This version: December 6, 2026.}
 \subjclass[2020]{Primary 53C50, 53A20; Secondary 53B30, 53C22}
 \keywords{projective Lichnerowicz--Obata conjecture, projective vector fields, pseudo-Riemannian manifolds, geodesically equivalent metrics, vanishing scalar invariants}
 
 \begin{document}
 
 \begin{abstract}
-The classical projective Lichnerowicz--Obata conjecture asks whether a closed pseudo-Riemannian manifold can admit a continuous family of non-affine projective symmetries without having constant sectional curvature (positive in the Riemannian case). Following Matveev's resolution of the Riemannian case and the Lorentzian theorem of Bolsinov, Matveev, and Rosemann, higher indefinite signatures $(p,q)$ ($p,q \ge 2$) remained open. Here we settle the closed-manifold projective Lichnerowicz--Obata conjecture in its affine form in every indefinite signature $(p,q)$ ($p,q \ge 1$): on any closed connected smooth indefinite manifold, every projective vector field is affine (with no constant-curvature exception and no completeness, orientability, analyticity, or curvature hypotheses). This contrasts sharply with the conformal Lichnerowicz conjecture, which Frances disproved for all $p,q \ge 2$. We also establish complete sharpness: while affine fields on closed Lorentzian surfaces are Killing, extending the $3$-dimensional Lorentzian Heisenberg construction of Boubel and Mounoud produces closed non-flat manifolds with non-Killing affine flows in every indefinite signature of dimension $n \ge 3$, and compactness is necessary even for complete projective flows. Geometrically, we prove that every single-block metric for a non-constant real Jordan block of size $k \ge 4$ of the Sinjukov endomorphism has vanishing scalar curvature invariants to all orders, explaining why curvature-based methods stalled. We bypass curvature invariants via a short maximum principle on compact spectral level sets, which also yields a standalone rigidity obstruction for arbitrary pairs of projectively equivalent metrics without symmetry assumptions.
+The classical projective Lichnerowicz--Obata conjecture asks whether a closed pseudo-Riemannian manifold can admit a continuous family of non-affine projective symmetries without having constant sectional curvature (positive in the Riemannian case). Following Matveev's resolution of the Riemannian case and the Lorentzian theorem of Bolsinov, Matveev, and Rosemann, higher indefinite signatures $(p,q)$ ($p,q \ge 2$) remained open. We prove the closed-manifold projective Lichnerowicz--Obata conjecture in every indefinite signature. Specifically, on any closed connected smooth indefinite manifold $(M^n,g)$ ($p,q \ge 1$), every projective vector field is affine, with no constant-curvature exception and no completeness, orientability, analyticity, or curvature hypotheses. This contrasts sharply with the conformal Lichnerowicz conjecture, which Frances disproved for all $p,q \ge 2$. We also establish complete sharpness: while affine fields on closed Lorentzian surfaces are Killing, extending the $3$-dimensional Lorentzian Heisenberg construction of Boubel and Mounoud produces closed non-flat manifolds with non-Killing affine flows in every indefinite signature of dimension $n \ge 3$, and compactness is necessary even for complete projective flows. Geometrically, we prove that every single-block metric for a non-constant real Jordan block of size $k \ge 4$ of the Sinjukov endomorphism has vanishing scalar curvature invariants to all orders, explaining why curvature-based methods stalled, and we bypass them via a maximum principle on compact spectral level sets that also yields a standalone rigidity obstruction without symmetry assumptions. The core divided-difference and curvature-blowup obstructions, sharpness constructions, and vanishing-scalar-invariant obstruction are verified in Lean.\footnotemark[1]
 \end{abstract}
 
 \maketitle
+\setcounter{footnote}{1}
+\footnotetext[1]{The Section~5.1 divided-difference rigidity and curvature-blowup theorem is proved in Lean~4 from Lean's three standard axioms alone, checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000073&version=1}\\[2pt]The companion repository also proves unconditionally Theorem~1.2, Proposition~1.5, Proposition~6.1, and the analytic cores of Proposition~1.4 and Sections~2--5, and derives Theorem~1.1 and Corollary~1.3 under explicit hypotheses for cited theorems and smooth manifold calculus; Lean source: \url{https://github.com/david44hello/paper_projective-lichnerowicz-obata/tree/v2.00/lean}}
 
 \section{Introduction}\label{sec:intro}
 
-On a smooth pseudo-Riemannian manifold $(M^n,g)$ of dimension $n \ge 2$, smooth symmetries preserve geodesics at three nested levels of rigidity: an \emph{isometry} preserves the metric $g$; an \emph{affine transformation} preserves the Levi-Civita connection $\nabla$ and hence geodesics together with their affine parametrizations; and a \emph{projective transformation} preserves only unparametrized geodesics. Infinitesimally, a smooth vector field $v$ is \emph{projective} if its local flow consists of projective transformations, \emph{affine} if $\Lie_v \nabla \equiv 0$, and \emph{Killing} if $\Lie_v g \equiv 0$. Rooted in classical investigations of Beltrami, Lie, Levi-Civita, Cartan, and Weyl (see the surveys~\cite{Mikes1996,Aminova2003}), the \emph{projective Lichnerowicz--Obata conjecture}---named in mathematical folklore by analogy with the conformal Lichnerowicz conjecture (see~\cite{LelongFerrand1971,Obata1971} and the historical remarks in~\cite[\S1.2]{Matveev2007})---asks whether a closed manifold can admit a continuous family of genuinely non-affine projective symmetries without having constant positive sectional curvature.
-
-In the positive-definite Riemannian setting, the projective Lichnerowicz--Obata conjecture was proved after decades of partial results by V.~S.~Matveev~\cite{Matveev2005,Matveev2007}: on any closed (indeed, complete) connected Riemannian manifold $(M^n,g)$ ($n \ge 2$), every connected Lie group of projective transformations acts by affine transformations---and hence by isometries when $M$ is closed---unless $(M^n,g)$ is isometric, up to constant rescaling, to a quotient of the standard round sphere. Moving to indefinite signature $(p,q)$ ($p,q \ge 1$) changes the geometry fundamentally: metric balls are noncompact, elliptic energy methods fail, and no closed indefinite constant-curvature manifold admits a non-affine projective flow~\cite{MatveevMounoud2010}. Moreover, the $g$-selfadjoint Sinjukov endomorphism $A$ linking projectively equivalent metrics (Section~\ref{sec:prelim}) can carry non-real eigenvalues and nontrivial non-constant real Jordan blocks of size up to $k \le \min(n, 2\min(p,q)+1)$, whose single-block metrics have vanishing scalar curvature invariants (VSI) to all orders once $k \ge 4$.
+On a smooth pseudo-Riemannian manifold $(M^n,g)$ of dimension $n \ge 2$, smooth symmetries preserve geodesics at three nested levels of rigidity: an \emph{isometry} preserves the metric $g$; an \emph{affine transformation} preserves the Levi-Civita connection $\nabla$ and hence geodesics together with their affine parametrizations; and a \emph{projective transformation} preserves only unparametrized geodesics. Infinitesimally, a smooth vector field $v$ is \emph{projective} if its local flow consists of projective transformations, \emph{affine} if $\Lie_v \nabla \equiv 0$, and \emph{Killing} if $\Lie_v g \equiv 0$. Rooted in classical investigations of Beltrami, Lie, Levi-Civita, Cartan, and Weyl (see the surveys~\cite{Mikes1996,Aminova2003}) and framed within D'Ambra and Gromov's transformation-group program for rigid geometric structures~\cite{DAmbraGromov1991}, the \emph{projective Lichnerowicz--Obata conjecture}---named in mathematical folklore by analogy with the conformal Lichnerowicz conjecture (see~\cite{LelongFerrand1971,Obata1971} and the historical remarks in~\cite[\S1.2]{Matveev2007})---asks whether a closed manifold can admit a continuous family of genuinely non-affine projective symmetries without having constant sectional curvature (positive in the Riemannian case).
 
 \begin{figure}[!t]
 \centering
@@ -114,13 +115,13 @@ In the positive-definite Riemannian setting, the projective Lichnerowicz--Obata 
 \begin{tikzpicture}[font=\small]
 
 \node[font=\bfseries\normalsize, anchor=west] at (0, 8.25)
-  {(a) Affine Projective Lichnerowicz--Obata Conjecture on Closed Manifolds $(M^n,g)$};
+  {(a) Projective Lichnerowicz--Obata Conjecture on Closed Manifolds $(M^n,g)$};
 
 \begin{scope}[shift={(0.75, 2.15)}, scale=0.88]
   \node[font=\bfseries\small] at (3.0, 6.42) {BEFORE (Prior Literature)};
 
   \fill[gray!8] (0,0) -- (2,0) -- (2,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
-  \draw[gray!50, dashed, line width=0.8pt] (0,0) -- (2,0) -- (2,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
+  \draw[gray!50, dashed, line width=0.55pt] (0,0) -- (2,0) -- (2,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
   \node[font=\scriptsize, text=gray!75] at (0.55, 0.55) {$n < 2$};
 
   \foreach \px in {2,3,4,5}{
@@ -179,7 +180,7 @@ In the positive-definite Riemannian setting, the projective Lichnerowicz--Obata 
   \node[font=\bfseries\small] at (3.0, 6.42) {AFTER (This Paper)};
 
   \fill[gray!8] (0,0) -- (2,0) -- (2,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
-  \draw[gray!50, dashed, line width=0.8pt] (0,0) -- (2,0) -- (2,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
+  \draw[gray!50, dashed, line width=0.55pt] (0,0) -- (2,0) -- (2,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
   \node[font=\scriptsize, text=gray!75] at (0.55, 0.55) {$n < 2$};
 
   \foreach \px in {2,3,4,5}{
@@ -230,7 +231,7 @@ In the positive-definite Riemannian setting, the projective Lichnerowicz--Obata 
         at (4.0, 4.0) {PROVED (This Paper)\\[1.5pt]Thm.~1.1 \& Cor.~1.3:\\$\mathrm{Proj}_0 = \mathrm{Aff}_0$\\[1pt]for all $p,q \ge 2$};
 \end{scope}
 
-\node[font=\bfseries\normalsize, anchor=west] at (0, 0.65)
+\node[font=\bfseries\normalsize, anchor=west] at (0, 0.75)
   {(b) Sharpness for Indefinite Manifolds ($p,q \ge 1$): Must Every Affine Field Be Killing?};
 
 \begin{scope}[shift={(0.75, -1.35)}, scale=0.88]
@@ -311,9 +312,12 @@ In the positive-definite Riemannian setting, the projective Lichnerowicz--Obata 
   \node[anchor=west, font=\scriptsize] at (6.67, -0.33) {Counterexample (this paper)};
 \end{scope}
 
-\end{tikzpicture}}
+\end{tikzpicture}%
+}
 \caption{Visual overview of the main results compared with prior literature, where $\Proj_0(M,g)$ and $\Aff_0(M,g)$ denote the identity components of the projective and affine transformation groups. \textbf{(a)}~The affine closed-manifold projective Lichnerowicz--Obata conjecture across all metric signatures $(p,q)$ ($p+q \ge 2$): prior results settled the Riemannian axes~\cite{Matveev2007} and Lorentzian lines~\cite{Matveev2012,BMR2021}, leaving the entire higher-indefinite quadrant $p,q \ge 2$ open because single-block metrics for real Jordan blocks of size $k \ge 4$ have vanishing scalar curvature invariants (VSI); Theorem~\ref{thm:main} and Corollary~\ref{cor:groups} close every signature $p,q \ge 2$ and unify all indefinite signatures with $n \ge 3$ ($n = 2$ follows from~\cite{Matveev2012}). \textbf{(b)}~Sharpness of ``affine'' versus ``Killing'' for indefinite signatures ($p,q \ge 1$): for $n = 2$ every affine field is Killing (consistent with~\cite{Matveev2012}, with a self-contained proof in Proposition~\ref{prop:n2-killing}); for $n = 3$ Lorentzian, Boubel--Mounoud~\cite{BoubelMounoud2016} (BM) gave non-flat Heisenberg counterexamples; Theorem~\ref{thm:sharpness} extends their construction via products $M^3 \times T^{n-3}$ to every indefinite signature with $n \ge 3$, refuting the informal isometric phrasing of~\cite[\S9.2]{BurnsMatveev2021}.}\label{fig:before-after}
 \end{figure}
+
+In the positive-definite Riemannian setting, the projective Lichnerowicz--Obata conjecture was proved after decades of partial results by V.~S.~Matveev~\cite{Matveev2005,Matveev2007}: on any closed (indeed, complete) connected Riemannian manifold $(M^n,g)$ ($n \ge 2$), every connected Lie group of projective transformations acts by affine transformations---and hence by isometries when $M$ is closed---unless $(M^n,g)$ is isometric, up to constant rescaling, to a quotient of the standard round sphere. Moving to indefinite signature $(p,q)$ ($p,q \ge 1$) changes the geometry fundamentally: metric balls are noncompact, elliptic energy methods fail, and no closed indefinite constant-curvature manifold admits a non-affine projective flow~\cite{MatveevMounoud2010}. Moreover, the $g$-selfadjoint Sinjukov endomorphism $A$ linking projectively equivalent metrics (Section~\ref{sec:prelim}) can carry non-real eigenvalues and nontrivial non-constant real Jordan blocks of size up to $k \le \min(n, 2\min(p,q)+1)$, whose single-block metrics have vanishing scalar curvature invariants (VSI) to all orders once $k \ge 4$.
 
 Two developments sharpened the stakes of the arbitrary-signature problem:
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
@@ -556,6 +560,7 @@ Let $(M^n,g)$ be a closed connected pseudo-Riemannian manifold of arbitrary sign
   xtick={-2,-1,1,2},
   ytick={1,2,3},
   tick label style={font=\scriptsize},
+  yticklabel style={fill=white, inner sep=1pt},
   title={\textbf{(a) Complex orbits of $\dot\rho = \rho^2 + 1$}},
   title style={font=\footnotesize, yshift=2pt},
   clip=false
@@ -635,7 +640,8 @@ Let $(M^n,g)$ be a closed connected pseudo-Riemannian manifold of arbitrary sign
     at (axis cs:-1.35, -0.82) {Forward blowup\\($\rho_0 < 0$)};
 \end{axis}
 
-\end{tikzpicture}}
+\end{tikzpicture}%
+}
 \caption{Phase portraits of the spectral Riccati equation $\dot{\rho} = Q(\rho)$ governing Lemma~\ref{lem:real-spectrum}. \textbf{(a)}~For $Q(\rho) = \rho^2 + 1$, every non-constant orbit in the upper half-plane is a circle around $\lambda = i$ attaining $\operatorname{Im}\lambda = \frac{1+r}{1-r} > 1$, forcing $m_{\max} > 1$ and hence $Q(\lambda_0) \neq 0$. \textbf{(b)}~For $Q(\rho) = \rho(1-\rho)$, trajectories starting outside $[0,1]$ blow up in finite forward or backward time, forcing $\sigma(A_x) \subset [0,1]$ on compact $M$.}\label{fig:spectral-flow}
 \end{figure}
 
@@ -770,7 +776,7 @@ At every point $x_0 \in \Mmax$, every eigenvalue $\rho_j(x_0) \in (0,1)$ \textup
 ]
   \fill[disprovedRedFill!15] (axis cs:-0.38, 1.0) rectangle (axis cs:0.46, 3.55);
   \addplot[dashed, frameGray, line width=0.95pt, domain=-0.38:0.46] {1.0};
-  \node[font=\scriptsize\bfseries, text=frameGray, anchor=north west] at (axis cs:0.06, 0.98)
+  \node[font=\scriptsize\bfseries, text=frameGray, anchor=north west, inner sep=1.5pt] at (axis cs:0.08, 0.98)
     {Global max $M_1$};
 
   \addplot[domain=-0.36:0, samples=50, curveBlue, line width=1.4pt] {(1 + 2*x)^2};
@@ -783,11 +789,12 @@ At every point $x_0 \in \Mmax$, every eigenvalue $\rho_j(x_0) \in (0,1)$ \textup
         fill=white, fill opacity=0.90, text opacity=1, inner sep=2pt, rounded corners=1.5pt]
     at (axis cs:-0.02, 2.75) {$J_1(\gamma(t)) > M_1$\\(Contradiction!)};
 
-  \node[font=\scriptsize, text=curveBlue, anchor=center] at (axis cs:0.19, 0.34)
+  \node[font=\scriptsize, text=curveBlue, anchor=center, inner sep=1pt] at (axis cs:0.21, 0.36)
     {$\bigl(1 + \frac{k_1-1}{|\Delta_1(q)|}\,t\bigr)^2$};
 \end{axis}
 
-\end{tikzpicture}}
+\end{tikzpicture}%
+}
 \caption{Geometric mechanism of Theorem~\ref{thm:no-jordan}. \textbf{(a)}~At a global maximizer $q$ of $J_1$ on the compact spectral level set $K \subset \Mmax$, the product normal-form chart $W'' = W_1 \times W_{\mathrm{rem}}$ allows perturbing solely the coordinate $x_{k_1-1}^{(1)}$ along a curve $\gamma(t) \subset K$ while keeping $\rho_1$ and all $W_{\mathrm{rem}}$ coordinates (hence the entire spectrum of $A$) fixed. \textbf{(b)}~Along $\gamma(t)$ ($t > 0$), the normalized invariant $J_1(\gamma(t))/M_1 = \bigl(1 + \frac{k_1-1}{|\Delta_1(q)|}\,t\bigr)^2$ strictly exceeds $1$ (where $M_1 = J_1(q)$ is the global maximum).}\label{fig:max-principle}
 \end{figure}
 
@@ -1081,15 +1088,15 @@ which vanish only on the hypersurface $F'(\rho) = 6x_2$, so every open neighborh
     coordinates {(2,-2) (3,0) (4,2) (5,4) (6,6)};
   \addlegendentry{$m = 0$ ($R$)}
 
-  \addplot[priorGreen, line width=1.4pt, mark=square*, mark size=2.2pt, densely dashed]
+  \addplot[priorGreen, line width=1.4pt, mark=square*, mark size=2.2pt, mark options={solid}, densely dashed]
     coordinates {(2,-3) (3,0) (4,3) (5,6) (6,9)};
   \addlegendentry{$m = 1$ ($\nabla R$)}
 
-  \addplot[curveAmber, line width=1.4pt, mark=triangle*, mark size=2.6pt, dashdotted]
+  \addplot[curveAmber, line width=1.4pt, mark=triangle*, mark size=2.6pt, mark options={solid}, dashdotted]
     coordinates {(2,-4) (3,0) (4,4) (5,8) (6,12)};
   \addlegendentry{$m = 2$ ($\nabla^2 R$)}
 
-  \addplot[curvePurple, line width=1.4pt, mark=diamond*, mark size=2.6pt, dotted]
+  \addplot[curvePurple, line width=1.4pt, mark=diamond*, mark size=2.6pt, mark options={solid}, dotted]
     coordinates {(2,-5) (3,0) (4,5) (5,10) (6,15)};
   \addlegendentry{$m = 3$ ($\nabla^3 R$)}
 
@@ -1099,16 +1106,18 @@ which vanish only on the hypersurface $F'(\rho) = 6x_2$, so every open neighborh
 
   \node[font=\scriptsize\bfseries, text=disprovedRedDark, align=center,
         fill=white, fill opacity=0.94, text opacity=1, inner sep=2.5pt, rounded corners=1.5pt]
-    at (axis cs:4.88, 18.8) {$k \ge 4$: $D(k,m) > 0\ (\forall m \ge 0)$\\All curvature invariants\\of $\nabla^m R$ vanish (VSI)};
+    at (axis cs:4.88, 17.5) {$k \ge 4$: $D(k,m) > 0\ (\forall m \ge 0)$\\All curvature invariants\\of $\nabla^m R$ vanish (VSI)};
 
   \draw[-{Stealth[length=5pt]}, disprovedRedDark, line width=0.9pt]
-    (axis cs:4.65, 1.0) -- (axis cs:4.06, 1.92);
-  \node[font=\scriptsize\bfseries, text=disprovedRedDark, anchor=west]
-    at (axis cs:4.68, 0.85) {$k=4, m=0$: $D=2 > 0$};
+    (axis cs:4.65, 1.40) -- (axis cs:4.06, 1.94);
+  \node[font=\scriptsize\bfseries, text=disprovedRedDark, anchor=west,
+        fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt, rounded corners=1pt]
+    at (axis cs:4.68, 1.40) {$k=4, m=0$: $D=2 > 0$};
 
 \end{axis}
 
-\end{tikzpicture}}
+\end{tikzpicture}%
+}
 \caption{Exact covariant index-sum excess $D(k,m) = (2k-6) + m(k-3)$ from Proposition~\ref{prop:vsi}(1) as a function of real Jordan block size $k$ and curvature derivative order $m$. For $k \le 3$ (the Lorentzian regime of~\cite{BMR2021}), $D(k,m) \le 0$ permits nonzero curvature invariants; at $k = 4$, $D(k,m)$ jumps strictly above zero for all $m \ge 0$, forcing every scalar curvature invariant of $\nabla^m R$ to vanish identically.}\label{fig:vsi-obstruction}
 \end{figure}
 
@@ -1139,22 +1148,21 @@ Contracting with $h_1^{ac} = \delta_{a+c,5}$ yields the only nonzero Ricci compo
 
 Thus, for $k \ge 4$, scalar curvature invariants and curvature-operator eigenvalues are blind to the block's geometry, whereas the maximum principle of Theorem~\ref{thm:no-jordan} eliminates every real Jordan block size $k \ge 2$ uniformly without relying on curvature computations.
 
-\section{Discussion and Open Conjectures}\label{sec:discussion}
+\section{Discussion}\label{sec:discussion}
 
 Theorem~\ref{thm:main}, together with Matveev's Riemannian theorem~\cite{Matveev2007}, closes the affine closed-manifold projective Lichnerowicz--Obata conjecture across every metric signature $(p,q)$. At the same time, Theorem~\ref{thm:sharpness} and Proposition~\ref{prop:noncompact} demonstrate that both the conclusion ``affine'' (for $n \ge 3$) and the compactness hypothesis (even for complete projective flows) are sharp. Beyond the identity-component rigidity $\Proj_0(M,g) = \Aff_0(M,g)$ established here, natural global questions remain open.
 
-The first concerns \emph{discrete} projective transformations. While Corollary~\ref{cor:groups} proves $\Proj_0(M,g) = \Aff_0(M,g)$, exact equality of the full groups $\Proj(M,g) = \Aff(M,g)$ can fail already on closed Lorentzian $2$-tori: for instance, on a torus with metric $g = (u - 1/w)(u\,dx^2 - dy^2)$ where $u = f(x)$, $w = f(y)$ for a non-constant periodic function $f > 1$, swapping $x \leftrightarrow y$ is a discrete non-affine projective involution sending $g$ to a projectively equivalent metric $-\bar{g}$. In the positive-definite Riemannian setting, Zeghib~\cite{Zeghib2016} settled discrete projective rigidity using compactness of the isometry group $\Isom(M,g)$---a tool unavailable in indefinite signature. By Matveev--Mounoud~\cite[Corollary~5.2]{MatveevMounoud2010}, any closed indefinite counterexample for $n \ge 3$ must have degree of mobility $D(g) = 2$ and an infinite discrete projective action on the $2$-dimensional Sinjukov space $\Aspace(g)$.
+The first concerns \emph{discrete} projective transformations. While Corollary~\ref{cor:groups} proves $\Proj_0(M,g) = \Aff_0(M,g)$, exact equality of the full groups $\Proj(M,g) = \Aff(M,g)$ can fail already on closed Lorentzian $2$-tori: for instance, on $T^2 = \R^2/\Z^2$ with metric $g = (u - 1/w)(u\,dx^2 - dy^2)$ where $u = f(x)$, $w = f(y)$ for a non-constant $1$-periodic function $f > 1$, swapping $x \leftrightarrow y$ is a discrete non-affine projective involution sending $g$ to the projectively equivalent metric $(w - 1/u)(w\,dy^2 - dx^2)$. In dimension $n = 2$, Mounoud~\cite{Mounoud2021} already proved that $[\Proj(M,g) : \Aff(M,g)]$ is finite for every closed Lorentzian surface, and in the positive-definite Riemannian setting, Zeghib~\cite{Zeghib2016} settled discrete projective rigidity using compactness of the isometry group $\Isom(M,g)$---a tool unavailable in indefinite signature. By Matveev--Mounoud~\cite[Corollary~5.2]{MatveevMounoud2010}, any closed indefinite counterexample for $n \ge 3$ must have degree of mobility $D(g) = 2$ and an infinite discrete projective action on the $2$-dimensional Sinjukov space $\Aspace(g)$.
 
-\medskip
-\noindent\textbf{Conjecture 7.1 (Finite index of $\Aff(M,g)$ in $\Proj(M,g)$).}
-\emph{Let $(M^n,g)$ \textup{($n \ge 2$)} be a closed, connected, smooth pseudo-Riemannian manifold of indefinite signature $(p,q)$ \textup{($p,q \ge 1$)}. Then the affine subgroup has finite index in the full projective transformation group: $[\Proj(M,g) : \Aff(M,g)] < \infty$.}
-\medskip
+\begin{conjecture}[Finite index of $\Aff(M,g)$ in $\Proj(M,g)$]\label{conj:finite-index}
+Let $(M^n,g)$ \textup{($n \ge 3$)} be a closed, connected, smooth pseudo-Riemannian manifold of indefinite signature $(p,q)$ \textup{($p,q \ge 1$)}. Then the affine subgroup has finite index in the full projective transformation group: $[\Proj(M,g) : \Aff(M,g)] <\nobreak \infty$.
+\end{conjecture}
 
-A further natural boundary lies in dropping compactness in favor of \emph{geodesic completeness}. The noncompact complete-flow counterexample $(0,1)_\rho \times N^{n-1}$ of Proposition~\ref{prop:noncompact} is geodesically incomplete, since the $\rho$-geodesics reach the boundary in finite affine parameter $\int_0^1 \frac{d\rho}{2\sqrt{\rho(1-\rho)}} = \frac{\pi}{2} < \infty$. Under geodesic completeness, Kiosak and Matveev~\cite[Theorem~1]{KiosakMatveev2010} already proved rigidity when $D(g) \ge 3$ and $n \ge 3$ in every indefinite signature, leaving the $D(g) = 2$ geodesically complete noncompact indefinite regime---including non-constant real Jordan blocks of size $k \ge 4$---completely open.
+A further natural boundary lies in dropping compactness in favor of \emph{geodesic completeness}. The noncompact complete-flow counterexample $(0,1)_\rho \times N^{n-1}$ of Proposition~\ref{prop:noncompact} is geodesically incomplete, since the $\rho$-geodesics reach the boundary in finite affine parameter $\int_0^1 \frac{d\rho}{2\sqrt{\rho(1-\rho)}} = \frac{\pi}{2} < \infty$. Unlike the Riemannian round sphere, no geodesically complete connected indefinite manifold of constant sectional curvature admits a complete non-affine projective vector field (ruled out for $n \ge 3$ by Kiosak and Matveev~\cite[Theorem~1]{KiosakMatveev2010}, and in all dimensions $n \ge 2$ via the developing map to $\R\mathrm{P}^n$). Under geodesic completeness, Kiosak and Matveev~\cite[Theorem~1]{KiosakMatveev2010} already proved rigidity when $D(g) \ge 3$ and $n \ge 3$ in every indefinite signature, leaving the $D(g) = 2$ geodesically complete noncompact indefinite regime---including non-constant real Jordan blocks of size $k \ge 4$---completely open.
 
-\medskip
-\noindent\textbf{Conjecture 7.2 (Geodesically complete noncompact indefinite projective Lichnerowicz--Obata conjecture).}
-\emph{Let $(M^n,g)$ \textup{($n \ge 2$)} be a geodesically complete, connected, smooth pseudo-Riemannian manifold of indefinite signature $(p,q)$ \textup{($p,q \ge 1$)} admitting a complete non-affine projective vector field. Then $(M^n,g)$ has constant sectional curvature.}
+\begin{conjecture}[Geodesically complete noncompact indefinite projective Lichnerowicz--Obata conjecture]\label{conj:complete}
+Let $(M^n,g)$ \textup{($n \ge 2$)} be a geodesically complete, connected, smooth pseudo-Riemannian manifold of indefinite signature $(p,q)$ \textup{($p,q \ge 1$)}. Then every complete projective vector field on $(M^n,g)$ is affine.
+\end{conjecture}
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
@@ -1190,6 +1198,11 @@ Trans. Amer. Math. Soc. \textbf{368} (2016), no.~3, 2223--2262 (\texttt{arXiv:14
 K. Burns and V. S. Matveev,
 \emph{Open problems and questions about geodesics},
 Ergodic Theory Dynam. Systems \textbf{41} (2021), no.~3, 641--684 (\texttt{arXiv:1308.5417}).
+
+\bibitem{DAmbraGromov1991}
+G. D'Ambra and M. Gromov,
+\emph{Lectures on transformation groups: geometry and dynamics},
+Surveys in Differential Geometry \textbf{1} (1991), 19--111.
 
 \bibitem{Erickson2025}
 J. W. Erickson,
@@ -1245,6 +1258,11 @@ Ann. Global Anal. Geom. \textbf{38} (2010), no.~3, 259--271 (\texttt{arXiv:0909.
 J. Mike\v{s},
 \emph{Geodesic mappings of affine-connected and Riemannian spaces},
 J. Math. Sci. \textbf{78} (1996), no.~3, 311--333.
+
+\bibitem{Mounoud2021}
+P. Mounoud,
+\emph{Projective properties of Lorentzian surfaces},
+J. Topol. Anal. \textbf{13} (2021), no.~4, 999--1011 (\texttt{arXiv:1610.01408}).
 
 \bibitem{Obata1971}
 M. Obata,
