@@ -1,42 +1,28 @@
 version: v0.4
 project:
-  name: Analytic and Geometric Obstructions for the Indefinite Projective Lichnerowicz-Obata Conjecture
+  name: Divided-Difference Rigidity and Curvature Blowup for Indefinite Projective Levi-Civita Metrics
   description: >-
     This formalization proves unconditionally in Lean 4.35.0 from Lean's three standard axioms
     alone (propext, Classical.choice, Quot.sound), with zero custom Lean axioms, zero external
-    mathematical hypotheses, and zero sorry in lean/ProjectiveLO/ and lean/RegistrySolution.lean,
-    the four arbitrary-dimension analytic, spectral, algebraic, and geometric core obstructions
-    of Sections 3-5 of the paper compared in lean/RegistryChallenge.lean against
-    lean/RegistrySolution.lean, which eliminate every degree-of-mobility D(g) = 2 non-affine
-    projective vector field in the proof of the indefinite projective Lichnerowicz-Obata
-    conjecture: (1) Lemma 3.1 (lemma_3_1_spectral_riccati_and_bezout) establishing the global
-    bounded Riccati ODE lock rho' = Q(rho) => Q(t) = t(1 - t) with rho(t) in [0, 1] for all t,
-    complex z^2 + 1 orbit escape to Im > 1 from any rho_0 with Im rho_0 > 0 and rho_0 != i, the
-    matrix trace-projector derivation identity tr(DP * A) = 0, and Bezout vanishing of real
-    generalized eigenvectors for non-real eigenvalues; (2) Theorems 4.2 and 4.3
-    (theorem_4_2_and_4_3_single_block_max_principle) establishing the exact Bolsinov-Matveev
-    single-block invariant evaluation h_1(chi_rem((rho_0 + c)I + N_1) w, N_1^{k-1} w) =
-    eps * chi_rem(rho_0 + c) * w_{k-1}^2 * Delta^2 for arbitrary block size k >= 2, arbitrary
-    real polynomial chi_rem in R[X], and arbitrary tangent vector w, realness and conjugate-pair
-    positivity |mu_0 - mu|^2 > 0 of chi_rem(mu_0), and the compact-space maximum-principle
-    contradiction eliminating every k_1 >= 2 Jordan block; (3) Section 5.1
-    (section_5_1_divided_difference_and_rmax2_blowup) establishing Levi-Civita ODE integration
-    F(t) = a (1 - t)^{-C} t^{1 + r + C}, constant equality a_i = a_j from bounded weighted
-    divided differences on the open simplex U_r = {0 < rho_1 < ... < rho_r < 1}, divided-difference
-    exponent bounds -2 < C < 1 - r forcing r = 2 and -2 < C < -1, exact r = 2 diagonal Gaussian
-    curvature matching the trapezoid-rule expression, two-step Rolle trapezoid remainder
-    F'''(xi) / 24, and curvature blowup on U_2; and (4) Section 5.2
-    (section_5_2_volume_lock_and_hermite_mobius_and_gallot_tanno) establishing the r_max = 1
-    volume-density C = -1 lock, canonical Jordan-block bivector commutator
-    [e_1 wedge e_2, N] = -2 eps N^{k-1} != 0 and [e_1 wedge e_2, N^m] = 0 (m >= 2) for all
-    k >= 2 with polynomial centralizer quotient reduction, Mobius-flow divergence of both
-    curvature-operator quotient eigenvalues f'(0) and f'(1), clopen trace-denominator identities,
-    and Gallot-Tanno algebraic closure. Outside the 4-target RegistryChallenge.lean, the same
-    repository (ProjectiveLO.Paper.Theorems and comparator/) also proves unconditionally the
-    sharpness and all-orders VSI constructions (Theorem 1.2, Proposition 1.5, Proposition 6.1)
-    and Lemma 2.1 / Proposition 1.4 cores, and assembles global Theorem 1.1 and Corollary 1.3
-    directly invoking these four engines under explicit named hypothesis structures isolating
-    cited refereed theorems and the smooth pseudo-Riemannian manifold calculus bridge.
+    mathematical hypotheses, and zero proof holes in lean/ProjectiveLO/ or
+    lean/RegistrySolution.lean, the Section 5.1 divided-difference rigidity and r_max = 2 Gaussian
+    curvature blowup obstruction (section_5_1_divided_difference_and_rmax2_blowup) compared in
+    lean/RegistryChallenge.lean against lean/RegistrySolution.lean: (1) Levi-Civita ODE integration
+    F(t) = a (1 - t)^{-C} t^{1 + r + C} on (0, 1); (2) constant equality a_i = a_j for all
+    i, j in Fin r from bounded weighted divided differences on the open simplex
+    U_r = {0 < rho_1 < ... < rho_r < 1}; (3) divided-difference endpoint asymptotics at 0 and 1
+    establishing exponent bounds -2 < C < 1 - r forcing r = 2 and -2 < C < -1; (4) the exact
+    r = 2 diagonal Gaussian curvature identity diagMetricNegGaussCurv = rmax2CurvEig matching the
+    trapezoid-rule expression; (5) the two-step Rolle trapezoid remainder
+    rmax2CurvEig F rho_1 rho_2 = F'''(xi) / 24 for C^3 profiles F; and (6) unboundedness
+    (curvature blowup) of |rmax2CurvEig (lcProfile a C 2) rho_1 rho_2| on 0 < rho_1 < rho_2 < 1
+    for every a != 0 and -2 < C < -1. Outside the 1-target RegistryChallenge.lean, the companion
+    14-target library (lean/ProjectiveLO/Paper/Theorems.lean and comparator/) also proves
+    unconditionally the sharpness and all-orders VSI constructions (Theorem 1.2, Proposition 1.5,
+    Proposition 6.1) and the other analytic/algebraic cores (Lemma 2.1, Lemma 3.1, Theorems 4.2
+    and 4.3, Section 5.2, Proposition 1.4), and assembles global Theorem 1.1 and Corollary 1.3
+    under explicit named hypothesis structures isolating cited refereed theorems and the smooth
+    pseudo-Riemannian manifold calculus bridge.
   authors:
   - Dave Goel
   license: Apache-2.0
@@ -68,7 +54,7 @@ sources:
   note: >-
     J. Differential Geom. 75(3), 2007, 459-502. Classical Riemannian resolution of the projective
     Lichnerowicz-Obata conjecture; also referenced in ExternalLiterature.matveev_2007_definite
-    in the companion 14-target library (not assumed by any target in RegistryChallenge.lean).
+    in the companion 14-target library (not assumed by RegistryChallenge.lean).
 - title: Local normal forms for c-projectively equivalent metrics and proof of the Yano-Obata conjecture in arbitrary signature. Proof of the projective Lichnerowicz conjecture for Lorentzian metrics
   authors:
   - Alexey V. Bolsinov
@@ -92,18 +78,6 @@ sources:
   note: >-
     Ergodic Theory Dynam. Systems 41(3), 2021, 641-684, Section 9.2. Survey posing the projective
     Lichnerowicz-Obata conjecture in general pseudo-Riemannian signatures as an open problem.
-- title: Affine transformations and parallel lightlike vector fields on compact Lorentzian 3-manifolds
-  authors:
-  - Charles Boubel
-  - Pierre Mounoud
-  id: arXiv:1404.1357
-  type: paper
-  location: https://arxiv.org/abs/1404.1357
-  relationship: background
-  note: >-
-    Trans. Amer. Math. Soc. 368(3), 2016, 2223-2262. 3-dimensional Lorentzian Heisenberg
-    nilmanifold construction extended to all indefinite signatures in the companion 14-target
-    library (ProjectiveLO.Paper.theorem_1_2_sharpness, outside RegistryChallenge.lean).
 - title: Local normal forms for geodesically equivalent pseudo-Riemannian metrics
   authors:
   - Alexey V. Bolsinov
@@ -113,28 +87,27 @@ sources:
   location: https://arxiv.org/abs/1301.2492
   relationship: background
   note: >-
-    Trans. Amer. Math. Soc. 367(9), 2015, 6719-6749. Single-block normal form (h_1, L_1) whose
-    exact arbitrary-dimension polynomial invariant evaluation and Jordan-block centralizer
-    commutator obstructions are formalized in
-    ProjectiveLORegistry.theorem_4_2_and_4_3_single_block_max_principle and
-    ProjectiveLORegistry.section_5_2_volume_lock_and_hermite_mobius_and_gallot_tanno.
+    Trans. Amer. Math. Soc. 367(9), 2015, 6719-6749. Local Levi-Civita / Benenti normal form
+    for geodesically equivalent pseudo-Riemannian metrics whose Section 5.1 divided-difference
+    rigidity and r_max = 2 Gaussian curvature blowup are formalized in
+    ProjectiveLORegistry.section_5_1_divided_difference_and_rmax2_blowup.
 status:
   scope: >-
-    Formalizes in Lean 4.35.0 with Mathlib v4.35.0 the four arbitrary-dimension, 100%-unconditional
-    core analytic, spectral, algebraic, and geometric obstructions of Sections 3-5 of the paper
-    (Lemma 3.1, Theorems 4.2 and 4.3, Section 5.1, and Section 5.2), proved unconditionally from
-    Lean's three standard axioms alone (propext, Classical.choice, Quot.sound) with zero custom
-    Lean axioms, zero external hypotheses, and zero sorry in lean/ProjectiveLO/ or
+    Formalizes in Lean 4.35.0 with Mathlib v4.35.0 the arbitrary-dimension, 100%-unconditional
+    Section 5.1 divided-difference rigidity and r_max = 2 Gaussian curvature blowup theorem
+    (section_5_1_divided_difference_and_rmax2_blowup), proved unconditionally from Lean's three
+    standard axioms alone (propext, Classical.choice, Quot.sound) with zero custom Lean axioms,
+    zero external hypotheses, zero decide, and no proof holes in lean/ProjectiveLO/ or
     lean/RegistrySolution.lean. The self-contained Mathlib-only Palomar challenge
-    (lean/RegistryChallenge.lean, 312 lines / 15.8 KiB, namespace ProjectiveLORegistry) compares
-    strictly these 4 unconditional core obstructions against lean/RegistrySolution.lean. Outside
+    (lean/RegistryChallenge.lean, 100 lines / 5.4 KiB, namespace ProjectiveLORegistry) compares
+    strictly this single Section 5.1 theorem against lean/RegistrySolution.lean. Outside
     RegistryChallenge.lean, the companion 14-target library (lean/ProjectiveLO/Paper/Theorems.lean
     and comparator/) also proves unconditionally the sharpness and all-orders VSI constructions
-    (Theorem 1.2, Proposition 1.5, Proposition 6.1) and Lemma 2.1 / Proposition 1.4 cores, and
-    assembles global Theorem 1.1 and Corollary 1.3 explicitly parameterized by named hypothesis
-    structures ExternalLiterature, SmoothD2Bridge, and Corollary13Context isolating cited refereed
-    theorems (Matveev 2007, Matveev 2012, Kiosak-Matveev 2010, Matveev-Mounoud 2010, Kobayashi
-    1972) and the smooth pseudo-Riemannian manifold bundle/chart bridge. Explicitly not formalized:
+    (Theorem 1.2, Proposition 1.5, Proposition 6.1) and the other analytic/algebraic cores
+    (Lemma 2.1, Lemma 3.1, Theorems 4.2 and 4.3, Section 5.2, Proposition 1.4), and assembles
+    global Theorem 1.1 and Corollary 1.3 explicitly parameterized by named hypothesis structures
+    ExternalLiterature, SmoothD2Bridge, and Corollary13Context isolating cited refereed theorems
+    and the smooth pseudo-Riemannian manifold bundle/chart bridge. Explicitly not formalized:
     open Conjectures 7.1 and 7.2 in Section 7 and the abstract smooth pseudo-Riemannian manifold
     calculus foundations absent from Mathlib 4.35.0.
   sorry_count: 0
@@ -155,70 +128,42 @@ automation:
       runs for authoring, machine verification, and final statement-fidelity audit.
 fidelity:
   divergences: >-
-    All 4 declarations compared in lean/RegistryChallenge.lean vs lean/RegistrySolution.lean
-    (Lemma 3.1, Theorems 4.2 and 4.3, Section 5.1, and Section 5.2) are 100% unconditional with
-    zero external hypotheses, zero custom Lean axioms, and zero native_decide. Scope precisions
-    documented in lean/WHAT_TO_READ.md and lean/AUDIT_NOTES.md: each of these four targets isolates
-    the arbitrary-dimension analytic, spectral, ODE, algebraic, maximum-principle, divided-difference,
-    commutator, and curvature-blowup obstruction of Sections 3-5 rather than formalizing the smooth
-    pseudo-Riemannian manifold chart/bundle calculus bridge on a closed manifold M (which is absent
-    from Mathlib v4.35.0 and explicitly parameterized via ExternalLiterature and SmoothD2Bridge in
-    the companion library ProjectiveLO.Paper.Theorems outside RegistryChallenge.lean). Specifically:
-    (1) lemma_3_1_spectral_riccati_and_bezout proves the global real/complex Riccati ODE lock and
-    blowup, matrix trace-projector identity tr(DP * A) = 0, and Bezout real-eigenvector vanishing
-    (omitting the manifold Riesz contour integral and compactness maximizer on M);
-    (2) theorem_4_2_and_4_3_single_block_max_principle proves the arbitrary-size Bolsinov-Matveev
-    single-block polynomial evaluation for all k >= 2 and chi_rem in R[X], realness and
-    conjugate-pair positivity, and the abstract compact-space maximum-principle contradiction
-    (omitting derivation of the local Bolsinov-Matveev normal-form chart on M);
-    (3) section_5_1_divided_difference_and_rmax2_blowup proves Levi-Civita ODE integration,
-    constant equality a_i = a_j, divided-difference exponent bounds -2 < C < 1 - r forcing r = 2,
-    exact diagonal Gaussian curvature identity, two-step Rolle trapezoid remainder F'''(xi)/24,
-    and curvature blowup on U_2 (omitting derivation of the local Levi-Civita chart on M); and
-    (4) section_5_2_volume_lock_and_hermite_mobius_and_gallot_tanno proves the volume-density
-    C = -1 lock, canonical Jordan-block bivector commutator [e_1 wedge e_2, N] = -2 eps N^{k-1}
-    and centralizer quotient reduction, Mobius-flow divergence of f'(0) and f'(1), clopen trace
-    denominators, and Gallot-Tanno algebraic identity (omitting smooth-manifold curvature-operator
-    reduction to the local chart and the cited Matveev-Mounoud 2010 global Gallot-Tanno theorem).
-    No decide is used in any of the 4 targets in RegistryChallenge.lean / RegistrySolution.lean
-    (kernel-checked decide appears only in the companion library proofs of Theorem 1.2 and
-    Proposition 6.1(3) outside RegistryChallenge.lean).
+    The single declaration compared in lean/RegistryChallenge.lean vs lean/RegistrySolution.lean
+    (section_5_1_divided_difference_and_rmax2_blowup, Section 5.1) is 100% unconditional with
+    zero external hypotheses, zero custom Lean axioms, zero decide, and zero native_decide. Scope
+    precision documented in lean/WHAT_TO_READ.md and lean/AUDIT_NOTES.md: the target proves
+    unconditionally in arbitrary dimension r >= 2 the Levi-Civita ODE integration to
+    lcProfile a C r, constant equality a_i = a_j from bounded weighted divided differences on the
+    open simplex U_r, divided-difference endpoint exponent bounds -2 < C < 1 - r forcing r = 2
+    and -2 < C < -1, the exact r = 2 diagonal Gaussian curvature identity matching rmax2CurvEig,
+    the two-step Rolle trapezoid remainder F'''(xi) / 24, and unboundedness of
+    |rmax2CurvEig (lcProfile a C 2)| on U_2; it omits derivation of the local Levi-Civita chart on
+    a closed smooth pseudo-Riemannian manifold M (smooth pseudo-Riemannian manifold calculus is
+    absent from Mathlib v4.35.0 and explicitly parameterized via ExternalLiterature and
+    SmoothD2Bridge in the companion library ProjectiveLO.Paper.Theorems outside
+    RegistryChallenge.lean). Kernel-checked decide appears only in the companion library proofs of
+    Theorem 1.2 and Proposition 6.1(3) outside RegistryChallenge.lean.
 review:
   status: agent-reviewed
   reviewers:
   - Google Gemini
   notes: >-
-    An independent verifier verified that lean/ProjectiveLO/ is byte-identical to the prior
-    6-kernel-replayed library commit (bcf3d427: whole-library leanchecker olean replay, leanexport,
-    6/6 export checkers accepted: leanchecker, leanchecker-paranoid, lean4lean, bundled nanoda,
-    con-leche, con-ron, plus standalone nanoda 0.4.32), executed cold builds from empty
-    (bash scripts/check.sh building ProjectiveLO and RegistrySolution, 0 errors, 0 warnings; all
-    14 mapped declarations strictly on propext, Classical.choice, Quot.sound), verified
-    lean/comparator.json (4 unconditional Sections 3-5 core obstruction targets) with lake
-    comparator in Standard, 6-kernel --paranoid, and external nanoda 0.4.32 modes (all accepted)
-    plus a mutated-definition negative control (rejected, exit 1), and passed stage_check.sh and
-    palomar_contract_run.py. A separate independent reader audited all 14 mapped declarations and
-    definitions line-by-line against the v1.00 paper.
+    An independent verifier verified that lean/ProjectiveLO/ and comparator/ are byte-identical to
+    the prior 6-kernel-replayed library commit (bcf3d427: whole-library leanchecker olean replay,
+    leanexport, 6/6 export checkers accepted: leanchecker, leanchecker-paranoid, lean4lean,
+    bundled nanoda, con-leche, con-ron, plus standalone nanoda 0.4.32), executed cold builds from
+    empty (bash scripts/check.sh building ProjectiveLO and RegistrySolution, 0 errors, 0 warnings;
+    all 14 mapped declarations strictly on propext, Classical.choice, Quot.sound), verified
+    lean/comparator.json (1 unconditional Section 5.1 target) with lake comparator in Standard,
+    6-kernel --paranoid, and external nanoda 0.4.32 modes (all accepted) plus a mutated-definition
+    negative control (rejected, exit 1), and passed stage_check.sh and palomar_contract_run.py.
+    A separate independent reader audited all 14 mapped declarations and definitions line-by-line
+    against the v1.00 paper.
 alignment:
   namespace: ProjectiveLORegistry
   statements:
-  - source: Lemma 3.1 Spectral Riccati ODE lock, Riesz trace-projector identity, and Bezout vanishing of real generalized eigenvectors
-    lean: ProjectiveLORegistry.lemma_3_1_spectral_riccati_and_bezout
-    module: RegistryChallenge
-    status: proved
-    note: Unconditional proof of the global bounded Riccati ODE lock Q = logistic with rho(t) in [0, 1], complex z^2 + 1 orbit attaining Im > 1 from any Im rho_0 > 0 with rho_0 != i, matrix trace-projector identity tr(DP * A) = 0, and Bezout vanishing of real generalized eigenvectors for non-real eigenvalues (standalone ODE/matrix/algebraic core; omits manifold Riesz contour integral and compactness maximizer).
-  - source: Theorems 4.2 and 4.3 Bolsinov-Matveev single-block invariant evaluation and compact-level-set maximum-principle elimination of k_1 >= 2 Jordan blocks
-    lean: ProjectiveLORegistry.theorem_4_2_and_4_3_single_block_max_principle
-    module: RegistryChallenge
-    status: proved
-    note: Unconditional proof for arbitrary block size k >= 2 and arbitrary chi_rem in R[X] that h_1(chi_rem((rho_0 + c)I + N_1) w, N_1^{k-1} w) = eps * chi_rem(rho_0 + c) * w_{k-1}^2 * Delta^2, realness and conjugate-pair positivity |mu_0 - mu|^2 > 0, and the compact-space maximum-principle contradiction eliminating every k_1 >= 2 Jordan block (standalone coordinate/compact-space core; omits manifold derivation of the local Bolsinov-Matveev chart).
-  - source: Section 5.1 Levi-Civita ODE integration, divided-difference exponent bounds forcing r = 2, and r_max = 2 Gaussian curvature trapezoid-rule blowup
+  - source: Section 5.1 Levi-Civita ODE integration, constant equality from bounded divided differences on U_r, divided-difference exponent bounds forcing r = 2, exact r = 2 diagonal Gaussian curvature identity, two-step Rolle trapezoid remainder F'''(xi)/24, and r_max = 2 curvature blowup on U_2
     lean: ProjectiveLORegistry.section_5_1_divided_difference_and_rmax2_blowup
     module: RegistryChallenge
     status: proved
-    note: Unconditional proof of Levi-Civita ODE integration to lcProfile a C r, constant equality a_i = a_j from bounded weighted divided differences on U_r, divided-difference exponent bounds -2 < C < 1 - r forcing r = 2 and -2 < C < -1, exact r = 2 diagonal Gaussian curvature identity, two-step Rolle trapezoid remainder F'''(xi)/24, and curvature blowup on U_2 (standalone analytic/ODE core; omits manifold derivation of the local Levi-Civita chart).
-  - source: Section 5.2 r_max = 1 volume-density C = -1 lock, canonical Jordan-block bivector commutator, Mobius-flow divergence, and Gallot-Tanno algebraic closure
-    lean: ProjectiveLORegistry.section_5_2_volume_lock_and_hermite_mobius_and_gallot_tanno
-    module: RegistryChallenge
-    status: proved
-    note: Unconditional proof of the volume-density C = -1 lock, canonical Jordan-block bivector commutator [e_1 wedge e_2, N] = -2 eps N^{k-1} != 0 and [e_1 wedge e_2, N^m] = 0 (m >= 2) with polynomial centralizer quotient reduction, Mobius-flow divergence of f'(0) and f'(1), clopen trace-denominator identities, and the Gallot-Tanno algebraic identity (standalone algebraic/ODE core; omits smooth-manifold curvature-operator chart reduction and external Matveev-Mounoud 2010 global Gallot-Tanno theorem).
+    note: Unconditional proof of Levi-Civita ODE integration to lcProfile a C r, constant equality a_i = a_j from bounded weighted divided differences on U_r, divided-difference exponent bounds -2 < C < 1 - r forcing r = 2 and -2 < C < -1, exact r = 2 diagonal Gaussian curvature identity, two-step Rolle trapezoid remainder F'''(xi)/24, and curvature blowup on U_2 (standalone analytic/ODE core; omits smooth-manifold derivation of the local Levi-Civita chart).
