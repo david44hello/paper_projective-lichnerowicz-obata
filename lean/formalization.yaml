@@ -1,28 +1,32 @@
 version: v0.4
 project:
-  name: Divided-Difference Rigidity and Curvature Blowup for Indefinite Projective Levi-Civita Metrics
+  name: Divided-Difference Rigidity and Curvature-Formula Blowup for Indefinite Projective Levi-Civita Metrics
   description: >-
     This formalization proves unconditionally in Lean 4.35.0 from Lean's three standard axioms
     alone (propext, Classical.choice, Quot.sound), with zero custom Lean axioms, zero external
     mathematical hypotheses, and zero proof holes in lean/ProjectiveLO/ or
-    lean/RegistrySolution.lean, the Section 5.1 divided-difference rigidity and r_max = 2 Gaussian
-    curvature blowup obstruction (section_5_1_divided_difference_and_rmax2_blowup) compared in
-    lean/RegistryChallenge.lean against lean/RegistrySolution.lean: (1) Levi-Civita ODE integration
+    lean/RegistrySolution.lean, the six-clause Section 5.1 theorem of Dave Goel's paper
+    (section_5_1_divided_difference_and_rmax2_blowup) compared in lean/RegistryChallenge.lean
+    against lean/RegistrySolution.lean: (1) Levi-Civita ODE integration
     F(t) = a (1 - t)^{-C} t^{1 + r + C} on (0, 1); (2) constant equality a_i = a_j for all
     i, j in Fin r from bounded weighted divided differences on the open simplex
-    U_r = {0 < rho_1 < ... < rho_r < 1}; (3) divided-difference endpoint asymptotics at 0 and 1
-    establishing exponent bounds -2 < C < 1 - r forcing r = 2 and -2 < C < -1; (4) the exact
-    r = 2 diagonal Gaussian curvature identity diagMetricNegGaussCurv = rmax2CurvEig matching the
-    trapezoid-rule expression; (5) the two-step Rolle trapezoid remainder
-    rmax2CurvEig F rho_1 rho_2 = F'''(xi) / 24 for C^3 profiles F; and (6) unboundedness
-    (curvature blowup) of |rmax2CurvEig (lcProfile a C 2) rho_1 rho_2| on 0 < rho_1 < rho_2 < 1
-    for every a != 0 and -2 < C < -1. Outside the 1-target RegistryChallenge.lean, the companion
-    14-target library (lean/ProjectiveLO/Paper/Theorems.lean and comparator/) also proves
-    unconditionally the sharpness and all-orders VSI constructions (Theorem 1.2, Proposition 1.5,
-    Proposition 6.1) and the other analytic/algebraic cores (Lemma 2.1, Lemma 3.1, Theorems 4.2
-    and 4.3, Section 5.2, Proposition 1.4), and assembles global Theorem 1.1 and Corollary 1.3
-    under explicit named hypothesis structures isolating cited refereed theorems and the smooth
-    pseudo-Riemannian manifold calculus bridge.
+    U_r = {0 < rho_1 < ... < rho_r < 1}; (3) as consequences of the theorem's two endpoint-vanishing
+    hypotheses—that the common-profile divided difference uniformDivDiff (lcProfile a C r) tends to
+    zero along every ordered scaling ray epsilon -> epsilon * c into 0 and every ordered scaling ray
+    epsilon -> 1 - epsilon * c (Fin.rev .) into 1—the strict exponent bounds -2 < C < 1 - r forcing
+    r = 2 and -2 < C < -1; (4) the algebraic identity equating the explicit real-valued curvature
+    formulas diagMetricNegGaussCurv and rmax2CurvEig after explicit substitutions (whose geometric
+    interpretation as Gaussian curvature uses the standard coordinate formula for a smooth
+    nondegenerate orthogonal diagonal metric); (5) the two-step Rolle trapezoid-rule remainder
+    rmax2CurvEig F rho_1 rho_2 = F'''(xi) / 24 for C^3 profiles F; and (6) unboundedness of the
+    explicit real-valued curvature formula |rmax2CurvEig (lcProfile a C 2) rho_1 rho_2| on
+    0 < rho_1 < rho_2 < 1 for every a != 0 and -2 < C < -1. Outside the 1-target
+    RegistryChallenge.lean, the companion 14-target library (lean/ProjectiveLO/Paper/Theorems.lean
+    and comparator/) also proves unconditionally the sharpness and all-orders VSI constructions
+    (Theorem 1.2, Proposition 1.5, Proposition 6.1) and the other analytic/algebraic cores
+    (Lemma 2.1, Lemma 3.1, Theorems 4.2 and 4.3, Section 5.2, Proposition 1.4), and assembles
+    global Theorem 1.1 and Corollary 1.3 under explicit named hypothesis structures isolating
+    cited refereed theorems and the smooth pseudo-Riemannian manifold calculus bridge.
   authors:
   - Dave Goel
   license: Apache-2.0
@@ -87,29 +91,35 @@ sources:
   location: https://arxiv.org/abs/1301.2492
   relationship: background
   note: >-
-    Trans. Amer. Math. Soc. 367(9), 2015, 6719-6749. Local Levi-Civita / Benenti normal form
-    for geodesically equivalent pseudo-Riemannian metrics whose Section 5.1 divided-difference
-    rigidity and r_max = 2 Gaussian curvature blowup are formalized in
-    ProjectiveLORegistry.section_5_1_divided_difference_and_rmax2_blowup.
+    Trans. Amer. Math. Soc. 367(9), 2015, 6719-6749. Supplies the local Levi-Civita / Benenti
+    normal-form background for geodesically equivalent pseudo-Riemannian metrics; the formalized
+    result in ProjectiveLORegistry.section_5_1_divided_difference_and_rmax2_blowup is Section 5.1
+    of Dave Goel's paper (sources[0]).
 status:
   scope: >-
     Formalizes in Lean 4.35.0 with Mathlib v4.35.0 the arbitrary-dimension, 100%-unconditional
-    Section 5.1 divided-difference rigidity and r_max = 2 Gaussian curvature blowup theorem
-    (section_5_1_divided_difference_and_rmax2_blowup), proved unconditionally from Lean's three
-    standard axioms alone (propext, Classical.choice, Quot.sound) with zero custom Lean axioms,
-    zero external hypotheses, zero decide, and no proof holes in lean/ProjectiveLO/ or
-    lean/RegistrySolution.lean. The self-contained Mathlib-only Palomar challenge
-    (lean/RegistryChallenge.lean, 100 lines / 5.4 KiB, namespace ProjectiveLORegistry) compares
-    strictly this single Section 5.1 theorem against lean/RegistrySolution.lean. Outside
-    RegistryChallenge.lean, the companion 14-target library (lean/ProjectiveLO/Paper/Theorems.lean
-    and comparator/) also proves unconditionally the sharpness and all-orders VSI constructions
-    (Theorem 1.2, Proposition 1.5, Proposition 6.1) and the other analytic/algebraic cores
-    (Lemma 2.1, Lemma 3.1, Theorems 4.2 and 4.3, Section 5.2, Proposition 1.4), and assembles
-    global Theorem 1.1 and Corollary 1.3 explicitly parameterized by named hypothesis structures
-    ExternalLiterature, SmoothD2Bridge, and Corollary13Context isolating cited refereed theorems
-    and the smooth pseudo-Riemannian manifold bundle/chart bridge. Explicitly not formalized:
-    open Conjectures 7.1 and 7.2 in Section 7 and the abstract smooth pseudo-Riemannian manifold
-    calculus foundations absent from Mathlib 4.35.0.
+    Section 5.1 divided-difference rigidity and explicit r_max = 2 curvature-formula blowup
+    theorem of Dave Goel's paper (section_5_1_divided_difference_and_rmax2_blowup), proved
+    unconditionally from Lean's three standard axioms alone (propext, Classical.choice, Quot.sound)
+    with zero custom Lean axioms, zero external hypotheses, zero decide, and no proof holes in
+    lean/ProjectiveLO/ or lean/RegistrySolution.lean. The self-contained Mathlib-only Palomar
+    challenge (lean/RegistryChallenge.lean, 108 lines / 6.0 KiB, namespace ProjectiveLORegistry)
+    compares strictly this single Section 5.1 theorem against lean/RegistrySolution.lean. In clause
+    (3), the strict exponent bounds -2 < C < 1 - r and conclusion r = 2 are proved as consequences
+    of the theorem's hypotheses including both endpoint-vanishing assumptions (that the common-profile
+    divided difference tends to zero along every ordered scaling ray into 0 and into 1; boundedness
+    on U_r alone does not suffice). In clauses (4) and (6), Lean checks the algebraic identity and
+    unboundedness for the explicit real-valued curvature formulas diagMetricNegGaussCurv and
+    rmax2CurvEig (their geometric interpretation as Gaussian curvature uses the standard coordinate
+    formula for a smooth nondegenerate diagonal metric; clause (4) does not add differentiability
+    hypotheses on F at the nodes). Outside RegistryChallenge.lean, the companion 14-target library
+    (lean/ProjectiveLO/Paper/Theorems.lean and comparator/) also proves unconditionally the
+    sharpness and all-orders VSI constructions (Theorem 1.2, Proposition 1.5, Proposition 6.1) and
+    the other analytic/algebraic cores (Lemma 2.1, Lemma 3.1, Theorems 4.2 and 4.3, Section 5.2,
+    Proposition 1.4), and assembles global Theorem 1.1 and Corollary 1.3 explicitly parameterized
+    by named hypothesis structures ExternalLiterature, SmoothD2Bridge, and Corollary13Context.
+    Explicitly not formalized: open Conjectures 7.1 and 7.2 in Section 7 and the abstract smooth
+    pseudo-Riemannian manifold calculus foundations absent from Mathlib 4.35.0.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -129,20 +139,22 @@ automation:
 fidelity:
   divergences: >-
     The single declaration compared in lean/RegistryChallenge.lean vs lean/RegistrySolution.lean
-    (section_5_1_divided_difference_and_rmax2_blowup, Section 5.1) is 100% unconditional with
-    zero external hypotheses, zero custom Lean axioms, zero decide, and zero native_decide. Scope
-    precision documented in lean/WHAT_TO_READ.md and lean/AUDIT_NOTES.md: the target proves
-    unconditionally in arbitrary dimension r >= 2 the Levi-Civita ODE integration to
-    lcProfile a C r, constant equality a_i = a_j from bounded weighted divided differences on the
-    open simplex U_r, divided-difference endpoint exponent bounds -2 < C < 1 - r forcing r = 2
-    and -2 < C < -1, the exact r = 2 diagonal Gaussian curvature identity matching rmax2CurvEig,
-    the two-step Rolle trapezoid remainder F'''(xi) / 24, and unboundedness of
-    |rmax2CurvEig (lcProfile a C 2)| on U_2; it omits derivation of the local Levi-Civita chart on
-    a closed smooth pseudo-Riemannian manifold M (smooth pseudo-Riemannian manifold calculus is
-    absent from Mathlib v4.35.0 and explicitly parameterized via ExternalLiterature and
-    SmoothD2Bridge in the companion library ProjectiveLO.Paper.Theorems outside
-    RegistryChallenge.lean). Kernel-checked decide appears only in the companion library proofs of
-    Theorem 1.2 and Proposition 6.1(3) outside RegistryChallenge.lean.
+    (section_5_1_divided_difference_and_rmax2_blowup, Section 5.1 of Dave Goel's paper) is 100%
+    unconditional with zero external hypotheses, zero custom Lean axioms, zero decide, and zero
+    native_decide. Scope precisions documented in lean/WHAT_TO_READ.md and lean/AUDIT_NOTES.md:
+    (a) in clause (3), the strict exponent bounds -2 < C < 1 - r and conclusion r = 2 follow from
+    the theorem's hypotheses including both ordered scaling-ray endpoint-vanishing assumptions into
+    0 and into 1 (boundedness on the simplex alone allows exponents outside the strict range);
+    (b) in clauses (4) and (6), Lean verifies the algebraic identity between the explicit
+    real-valued formulas diagMetricNegGaussCurv and rmax2CurvEig (for arbitrary F : R -> R with
+    F(rho_1), F(rho_2) != 0 and rho_1 != rho_2, without imposing differentiability at the nodes in
+    clause (4)) and unboundedness of |rmax2CurvEig (lcProfile a C 2) rho_1 rho_2| on U_2; their
+    interpretation as Gaussian curvature uses the standard coordinate formula for a smooth
+    nondegenerate orthogonal diagonal metric and omits derivation of the local Levi-Civita chart
+    and defined Riemannian curvature on a closed smooth pseudo-Riemannian manifold M (absent from
+    Mathlib v4.35.0 and parameterized via ExternalLiterature and SmoothD2Bridge in the companion
+    library ProjectiveLO.Paper.Theorems outside RegistryChallenge.lean). Kernel-checked decide
+    appears only in the companion library proofs of Theorem 1.2 and Proposition 6.1(3).
 review:
   status: agent-reviewed
   reviewers:
@@ -162,8 +174,8 @@ review:
 alignment:
   namespace: ProjectiveLORegistry
   statements:
-  - source: Section 5.1 Levi-Civita ODE integration, constant equality from bounded divided differences on U_r, divided-difference exponent bounds forcing r = 2, exact r = 2 diagonal Gaussian curvature identity, two-step Rolle trapezoid remainder F'''(xi)/24, and r_max = 2 curvature blowup on U_2
+  - source: Section 5.1 of Dave Goel's paper (Levi-Civita ODE integration, constant equality from bounded divided differences on U_r, strict exponent bounds -2 < C < 1 - r and r = 2 under both ordered scaling-ray endpoint-vanishing assumptions, explicit real-valued r = 2 curvature-formula identity, two-step Rolle trapezoid remainder F'''(xi)/24, and unboundedness of the explicit curvature formula on U_2)
     lean: ProjectiveLORegistry.section_5_1_divided_difference_and_rmax2_blowup
     module: RegistryChallenge
     status: proved
-    note: Unconditional proof of Levi-Civita ODE integration to lcProfile a C r, constant equality a_i = a_j from bounded weighted divided differences on U_r, divided-difference exponent bounds -2 < C < 1 - r forcing r = 2 and -2 < C < -1, exact r = 2 diagonal Gaussian curvature identity, two-step Rolle trapezoid remainder F'''(xi)/24, and curvature blowup on U_2 (standalone analytic/ODE core; omits smooth-manifold derivation of the local Levi-Civita chart).
+    note: Unconditional proof of Levi-Civita ODE integration to lcProfile a C r, constant equality a_i = a_j from bounded weighted divided differences on U_r, strict exponent bounds -2 < C < 1 - r forcing r = 2 and -2 < C < -1 as consequences of both ordered scaling-ray endpoint-vanishing assumptions into 0 and into 1, the algebraic identity equating the explicit real-valued curvature formulas diagMetricNegGaussCurv and rmax2CurvEig (whose geometric interpretation as Gaussian curvature uses the standard coordinate formula for a smooth nondegenerate diagonal metric), the two-step Rolle trapezoid remainder F'''(xi)/24 for C^3 profiles, and unboundedness of the explicit curvature formula |rmax2CurvEig (lcProfile a C 2) rho_1 rho_2| on U_2.

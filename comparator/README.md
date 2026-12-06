@@ -4,7 +4,7 @@ This directory holds the standalone statement challenge (`Challenge.lean`), the 
 
 `Challenge.lean` imports only `ProjectiveLO.Paper.Statements` (which depends only on the definition modules under `ProjectiveLO/Defs/`) and leaves all 14 theorem proofs open (`sorry`). No proof module from `ProjectiveLO/Proofs/` is imported. The configuration `comparator.json` permits only Lean's three standard foundations (`propext`, `Classical.choice`, `Quot.sound`).
 
-In addition, `lean/RegistryChallenge.lean`, `lean/RegistrySolution.lean`, and `lean/comparator.json` provide a completely self-contained, Mathlib-only Palomar Registry challenge and solution comparing strictly the arbitrary-dimension, 100%-unconditional Section 5.1 divided-difference rigidity and `r_max = 2` Gaussian curvature blowup theorem (`section_5_1_divided_difference_and_rmax2_blowup`), with zero external-literature or smooth-manifold bridge parameters.
+In addition, `lean/RegistryChallenge.lean`, `lean/RegistrySolution.lean`, and `lean/comparator.json` provide a completely self-contained, Mathlib-only Palomar Registry challenge and solution comparing strictly the arbitrary-dimension, 100%-unconditional Section 5.1 divided-difference rigidity and explicit `r_max = 2` curvature-formula blowup theorem (`section_5_1_divided_difference_and_rmax2_blowup`), with zero external-literature or smooth-manifold bridge parameters.
 
 ## Standard and paranoid runs
 

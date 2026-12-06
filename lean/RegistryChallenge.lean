@@ -7,19 +7,25 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# Palomar Registry Challenge — Divided-Difference Rigidity and Curvature Blowup (Section 5.1)
+# Palomar Registry Challenge — Divided-Difference Rigidity & Curvature-Formula Blowup (Section 5.1)
 
 Self-contained Mathlib-only challenge for the arbitrary-dimension, 100%-unconditional
-divided-difference rigidity and `r_max = 2` Gaussian curvature blowup theorem of Section 5.1 of
-*The projective Lichnerowicz--Obata conjecture holds in every signature* (Dave Goel):
+divided-difference rigidity and `r_max = 2` explicit curvature-formula blowup theorem of
+Section 5.1 of *The projective Lichnerowicz--Obata conjecture holds in every signature*
+(Dave Goel):
 
 - `section_5_1_divided_difference_and_rmax2_blowup` (Section 5.1):
   1. Levi-Civita ODE integration `F(t) = a (1 - t)^{-C} t^{1 + r + C}` on `(0, 1)`;
   2. Constant equality `aᵢ = aⱼ` from bounded weighted divided differences on `U_r`;
-  3. Divided-difference exponent bounds `-2 < C < 1 - r` forcing `r = 2` and `-2 < C < -1`;
-  4. Exact `r = 2` diagonal Gaussian curvature identity matching `rmax2CurvEig`;
-  5. Two-step Rolle trapezoid-rule remainder `rmax2CurvEig F ρ₁ ρ₂ = F'''(ξ) / 24`;
-  6. Unboundedness of `|rmax2CurvEig (lcProfile a C 2) ρ₁ ρ₂|` on `0 < ρ₁ < ρ₂ < 1`.
+  3. Strict exponent bounds `-2 < C < 1 - r` forcing `r = 2` and `-2 < C < -1`, as consequences
+     of the hypothesis that the common-profile divided difference tends to zero along every
+     ordered scaling ray into `0` and into `1`;
+  4. Algebraic identity equating the explicit real-valued curvature formulas
+     `diagMetricNegGaussCurv` and `rmax2CurvEig` (whose geometric interpretation as Gaussian
+     curvature `-K_h` uses the standard coordinate formula for a smooth nondegenerate metric);
+  5. Two-step Rolle trapezoid-rule remainder `rmax2CurvEig F ρ₁ ρ₂ = F'''(ξ) / 24` for `C³` `F`;
+  6. Unboundedness of the explicit curvature formula `|rmax2CurvEig (lcProfile a C 2) ρ₁ ρ₂|` on
+     `0 < ρ₁ < ρ₂ < 1`.
 -/
 
 @[expose] public section
@@ -48,22 +54,24 @@ noncomputable def uniformDivDiff {r : ℕ} (F : ℝ → ℝ) (ρ : Fin r → ℝ
 noncomputable def lcProfile (a C : ℝ) (r : ℕ) (t : ℝ) : ℝ :=
   a * (1 - t) ^ (-C) * t ^ ((1 + (r : ℝ)) + C)
 
-/-- Exact Gaussian curvature eigenvalue `λ = -K_h` of `h = ((ρ₁ - ρ₂)/F(ρ₁)) dρ₁² - ((ρ₁ - ρ₂)/F(ρ₂)) dρ₂²`
-expressed in trapezoid-rule form. -/
+/-- Explicit real-valued trapezoid-rule curvature formula (evaluating `-K_h` for a smooth
+nondegenerate orthogonal metric `h = ((ρ₁ - ρ₂)/F(ρ₁)) dρ₁² - ((ρ₁ - ρ₂)/F(ρ₂)) dρ₂²`). -/
 noncomputable def rmax2CurvEig (F : ℝ → ℝ) (ρ₁ ρ₂ : ℝ) : ℝ :=
   (1 / (2 * (ρ₁ - ρ₂) ^ 3)) *
     (((ρ₁ - ρ₂) / 2) * (deriv F ρ₁ + deriv F ρ₂) - (F ρ₁ - F ρ₂))
 
-/-- Direct Gaussian curvature formula `-((E₁ G₁ + E₂²)/(4 E² G) + (G₁² + E₂ G₂)/(4 E G²))`
-for orthogonal diagonal metric `E dρ₁² + G dρ₂²` with `E₂₂ = G₁₁ = 0`. -/
+/-- Explicit real-valued curvature formula `-((E₁ G₁ + E₂²)/(4 E² G) + (G₁² + E₂ G₂)/(4 E G²))`
+(evaluating `-K_h` for a smooth nondegenerate diagonal metric `E dρ₁² + G dρ₂²` with
+`E₂₂ = G₁₁ = 0`). -/
 noncomputable def diagMetricNegGaussCurv (E G E₁ E₂ G₁ G₂ : ℝ) : ℝ :=
   -(E₁ * G₁ + E₂ ^ 2) / (4 * E ^ 2 * G) - (G₁ ^ 2 + E₂ * G₂) / (4 * E * G ^ 2)
 
-/-! ### Target Theorem (Section 5.1 Unconditional Divided-Difference Rigidity & Curvature Blowup) -/
+/-! ### Target Theorem (Section 5.1 Divided-Difference Rigidity & Curvature-Formula Blowup) -/
 
 /-- **Section 5.1** (Levi-Civita ODE integration, constant equality `a₁ = ... = a_r`,
-divided-difference exponent bounds `-2 < C < 1 - r` forcing `r = 2`, exact `r = 2` Gaussian
-curvature trapezoid-rule remainder `F'''(ξ)/24`, and curvature blowup on `U₂`). -/
+strict exponent bounds `-2 < C < 1 - r` and `r = 2` from ordered scaling-ray endpoint-vanishing
+hypotheses at `0` and `1`, explicit real-valued `r = 2` curvature-formula identity, two-step
+Rolle remainder `F'''(ξ)/24`, and unboundedness of the explicit curvature formula on `U₂`). -/
 theorem section_5_1_divided_difference_and_rmax2_blowup :
   (∀ (r : ℕ) (C : ℝ) (F : ℝ → ℝ),
     (∀ t ∈ Set.Ioo (0 : ℝ) 1, F t ≠ 0 ∧
