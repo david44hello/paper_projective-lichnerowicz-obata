@@ -2,12 +2,10 @@
   "challenge_module": "RegistryChallenge",
   "solution_module": "RegistrySolution",
   "theorem_names": [
-    "ProjectiveLORegistry.theorem_1_2_sharpness",
-    "ProjectiveLORegistry.proposition_1_5_noncompact",
-    "ProjectiveLORegistry.proposition_6_1_vsi_all_orders",
-    "ProjectiveLORegistry.proposition_6_1_smooth_base",
-    "ProjectiveLORegistry.proposition_6_1_nabla_lambda",
-    "ProjectiveLORegistry.proposition_6_1_k4_weyl"
+    "ProjectiveLORegistry.lemma_3_1_spectral_riccati_and_bezout",
+    "ProjectiveLORegistry.theorem_4_2_and_4_3_single_block_max_principle",
+    "ProjectiveLORegistry.section_5_1_divided_difference_and_rmax2_blowup",
+    "ProjectiveLORegistry.section_5_2_volume_lock_and_hermite_mobius_and_gallot_tanno"
   ],
   "definition_names": [],
   "permitted_axioms": [
