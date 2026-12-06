@@ -1,0 +1,17 @@
+step_id	paper_section	lean_file	lean_lemma_or_theorem	role
+S1.2a	Sec 1 (Thm 1.2)	ProjectiveLO/Proofs/Heisenberg.lean	theorem_1_2_sharpness	Heis_3(Z) commutator, free/proper/cocompact action, compact connected M^3 x T^{n-3}
+S1.2b	Sec 1 (Thm 1.2)	ProjectiveLO/Proofs/Heisenberg.lean	theorem_1_2_sharpness	Explicit Sylvester congruence to signatureDiag p q, unique Koszul LC connection, L_K g_3 = 2 dz^2, L_K nabla = 0, R(e_3, e_2)e_2 = -L L'' e_1, non-constant sectional curvature
+S1.4	Sec 1 (Prop 1.4)	ProjectiveLO/Proofs/Section4andProp14.lean	proposition_1_4_lorentzian_surface_core	Null-basis [J_0, S] != 0, 3-case trichotomy, flat-torus B = 0, linear growth c_0 = 0, rank-1 vanishing, Koszul symmetry-swap
+S1.5	Sec 1 (Prop 1.5) & Sec 7	ProjectiveLO/Proofs/NoncompactModel.lean	proposition_1_5_noncompact	Global flow Phi_t, signature (p,q), LC connection, Sinjukov equation, projective L_v nabla, warped curvatures, radial integral pi/2
+S2.1	Sec 2 (Lem 2.1)	ProjectiveLO/Proofs/Section2and3.lean	lemma_2_1_canonical_reduction	Weighted density trace elimination and canonical quadratic completion of square
+S3.1a	Sec 3 (Lem 3.1)	ProjectiveLO/Proofs/Section2and3.lean	no_global_plusOne_real / no_nonconst_square_real / logistic_bdd_in_unit	Real Riccati blowup locking Q(t) = t(1 - t) and sigma(A) subset [0, 1]
+S3.1b	Sec 3 (Lem 3.1)	ProjectiveLO/Proofs/Section2and3.lean	lemma_3_1_spectral_riccati_and_bezout	Complex t^2 + 1 circle orbit Im > 1, trace-projector tr(DP * A) = 0, Bezout coprimality
+S4.2	Sec 4 (Thms 4.2-4.3)	ProjectiveLO/Proofs/Section4andProp14.lean	theorem_4_2_and_4_3_single_block_max_principle	Exact single-block formula for J_1 / J_1_hat, realness/conjugate-pair positivity, compact-level-set max principle
+S5.1a	Sec 5.1	ProjectiveLO/Proofs/Section5a.lean	lc_ode_integration / constants_equal_of_bdd	Levi-Civita ODE integration and adjacent-node pinch a_i = a_j
+S5.1b	Sec 5.1	ProjectiveLO/Proofs/Section5a.lean	uniformDivDiff_eq_iteratedDeriv / divDiff_exponent_gt	Divided-difference MVT and exponent bounds -2 < C < 1 - r (integer and non-integer cases)
+S5.1c	Sec 5.1	ProjectiveLO/Proofs/Section5a.lean	trapezoid_remainder / lcProfile2_iteratedDeriv3	Exact r = 2 Gaussian curvature, two-step Rolle trapezoid remainder F'''(xi)/24, and F''' blowup
+S5.2	Sec 5.2	ProjectiveLO/Proofs/Section5b.lean	section_5_2_volume_lock_and_hermite_mobius_and_gallot_tanno	Volume-density C = -1 lock, canonical Jordan-block [X, N] = -2 eps N^{k-1}, Ricci quotient, Mobius divergence, clopen trace & Gallot-Tanno algebra
+S6.1a	Sec 6 (Prop 6.1(1))	ProjectiveLO/Proofs/VSIBlock.lean	proposition_6_1_vsi_all_orders	Frame brackets, Koszul LC, coordinate-degree nu induction on recursive nabla^m R, all complete metric contractions vanish, tr(Rop^r) = 0, Rop^{2k} = 0
+S6.1b	Sec 6 (Prop 6.1(1)-(2))	ProjectiveLO/Proofs/VSIBlock.lean	proposition_6_1_smooth_base / proposition_6_1_nabla_lambda	Concrete C^infty DiffBase on Omega_F and exact nabla Lambda with c_1 = 0 for all k >= 4
+S6.1c	Sec 6 (Prop 6.1(3))	ProjectiveLO/Proofs/VSIBlock.lean	proposition_6_1_k4_weyl	Full k = 4 Riemann, Ricci, S = 0, Weyl tensor with universal orbit vanishing, nonvanishing on every nonempty open set
+S1.1	Sec 1 (Thm 1.1 & Cor 1.3)	ProjectiveLO/Proofs/GlobalClosure.lean	theorem_1_1_main / corollary_1_3_groups	Global closed-manifold assembly invoking Part II unconditional engines with explicit ExternalLiterature / SmoothD2Bridge / Corollary13Context

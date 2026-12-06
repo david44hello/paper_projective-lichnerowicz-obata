@@ -1,19 +1,20 @@
-# The projective Lichnerowicz–Obata conjecture holds in every signature
+# Sharpness Constructions and All-Orders VSI Obstruction for the Projective Lichnerowicz--Obata Conjecture (Lean 4 Formalization)
 
-**Author:** Dave Goel  
-**Version:** 1.00 (First version: December 5, 2026; 23 pages)
+Author: Dave Goel
 
-## Abstract
+This branch (`palomar/v2.01`) is the pure Apache-2.0 Lean 4 formalization and comparator snapshot for Palomar Registry submission (the full repository including the paper PDF and LaTeX source lives on `main` and at the links below).
 
-The classical projective Lichnerowicz–Obata conjecture asks whether a closed pseudo-Riemannian manifold can admit a continuous family of non-affine projective symmetries without having constant sectional curvature (positive in the Riemannian case). Following Matveev's resolution of the Riemannian case and the Lorentzian theorem of Bolsinov, Matveev, and Rosemann, higher indefinite signatures (p, q) (p, q ≥ 2) remained open. Here we settle the closed-manifold projective Lichnerowicz–Obata conjecture in its affine form in every indefinite signature (p, q) (p, q ≥ 1): on any closed connected smooth indefinite manifold, every projective vector field is affine (with no constant-curvature exception and no completeness, orientability, analyticity, or curvature hypotheses). This contrasts sharply with the conformal Lichnerowicz conjecture, which Frances disproved for all p, q ≥ 2. We also establish complete sharpness: while affine fields on closed Lorentzian surfaces are Killing, extending the 3-dimensional Lorentzian Heisenberg construction of Boubel and Mounoud produces closed non-flat manifolds with non-Killing affine flows in every indefinite signature of dimension n ≥ 3, and compactness is necessary even for complete projective flows. Geometrically, we prove that every single-block metric for a non-constant real Jordan block of size k ≥ 4 of the Sinjukov endomorphism has vanishing scalar curvature invariants to all orders, explaining why curvature-based methods stalled. We bypass curvature invariants via a short maximum principle on compact spectral level sets, which also yields a standalone rigidity obstruction for arbitrary pairs of projectively equivalent metrics without symmetry assumptions.
+## Paper
 
-## Contents
+- **Article:** *The projective Lichnerowicz--Obata conjecture holds in every signature*
+  - Hexagon Math: https://hexagonmath.org/2612.00545
+  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24884424
 
-- `Goel_projective_lichnerowicz_obata_every_signature.pdf` — standalone focused paper, version 1.00 (23 pages).
-- `projective_lichnerowicz_obata.tex` — self-contained LaTeX source (all TikZ/pgfplots figures inlined).
-- `LICENSE` — Apache License 2.0 (applies to repository scripts and code; Lean 4 formalization will enter with version 2).
+## What is in this repository
 
-## Rights
+- [lean/](lean/) — Lean 4.35.0 formalization (library `ProjectiveLO`, built on Mathlib `v4.35.0`) proving unconditionally from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) alone, with zero custom Lean axioms, zero external hypotheses, and zero proof holes in `lean/ProjectiveLO/` and `lean/RegistrySolution.lean`, all six complete geometric and differential-algebraic Part I theorems compared in the standalone Mathlib-only Palomar challenge (`RegistryChallenge.lean`, `530` lines / `26.4` KiB) vs `RegistrySolution.lean`: Theorem 1.2 (Heisenberg nilmanifold products $M^3 \times T^{n-3}$ across every indefinite signature of dimension $n \ge 3$), Proposition 1.5 and Section 7 (complete noncompact projective flow and radial geodesic length $\pi/2$), and Proposition 6.1(1)--(3) (all-orders VSI obstruction for every real Jordan block size $k \ge 4$, concrete $C^\infty$ realization on $\Delta \neq 0$, exact $\nabla\Lambda$ with $c_1 = 0$, and full $k = 4$ Riemann/Ricci/$S=0$/Weyl nonvanishing on every open set), together with `formalization.yaml` and `comparator.json`. Outside `RegistryChallenge.lean`, the library `ProjectiveLO.Paper.Theorems` also proves unconditionally six standalone core analytic/algebraic engines of Proposition 1.4 and Sections 2--5 and assembles global Theorem 1.1 and Corollary 1.3 explicitly parameterized by named hypothesis structures isolating cited published theorems and the smooth pseudo-Riemannian manifold calculus bridge (invoking four Part II engine results directly). Start with [lean/README.md](lean/README.md) and [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md).
+- [comparator/](comparator/) — 14-target companion `lake comparator` challenge ([comparator/Challenge.lean](comparator/Challenge.lean)) and configuration ([comparator/comparator.json](comparator/comparator.json)) comparing all 14 declarations against `lean/`. See [comparator/README.md](comparator/README.md).
 
-- **Paper PDF (`Goel_projective_lichnerowicz_obata_every_signature.pdf`):** All rights reserved.
-- **Repository code / infrastructure (`LICENSE`):** Apache License 2.0.
+## License
+
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

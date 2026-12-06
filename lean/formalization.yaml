@@ -1,0 +1,218 @@
+version: v0.4
+project:
+  name: Sharpness Constructions and All-Orders VSI Obstruction for the Projective Lichnerowicz-Obata Conjecture
+  description: >-
+    This formalization proves unconditionally in Lean 4.35.0 from Lean's three standard axioms
+    alone (propext, Classical.choice, Quot.sound), with zero custom Lean axioms, zero external
+    mathematical hypotheses, and zero sorry in lean/ProjectiveLO/ and lean/RegistrySolution.lean,
+    all six complete geometric and differential-algebraic Part I theorems of the paper compared in
+    lean/RegistryChallenge.lean against lean/RegistrySolution.lean: (1) Theorem 1.2 extending the
+    Boubel-Mounoud 3-dimensional Lorentzian Heisenberg nilmanifold construction by flat-torus
+    products M^3 x T^{n-3} to every indefinite signature (p, q) with n = p + q >= 3 (free,
+    properly discontinuous, cocompact Heis_3(Z) deck action, compact connected quotient, explicit
+    Sylvester signature (p, q), unique Koszul Levi-Civita connection, globally smooth non-Killing
+    affine field K with L_K g_3 = 2 dz tensor dz and L_K nabla = 0, non-flat curvature
+    R(e_3, e_2)e_2 = 12 pi^2 e_1 at z = 0, and non-constant sectional curvature on the totally
+    geodesic M^3 factor and hence on M^3 x T^{n-3}); (2) Proposition 1.5 and Section 7
+    establishing sharpness of compactness via the complete non-affine projective flow on
+    (0, 1)_rho x N^{n-1} (exact signature (p, q), Levi-Civita connection, Sinjukov compatibility,
+    projective non-affine connection variation for every constant symmetric base metric g_0,
+    warped-product sectional curvature formulas for n >= 3 and n = 2, and finite radial geodesic
+    length pi/2); and (3) Proposition 6.1(1)-(3) establishing the all-orders vanishing scalar
+    invariant (VSI) obstruction for every real Jordan block size k >= 4 via differential-algebraic
+    coordinate-degree induction on recursive covariant curvature derivatives nabla^m R (m >= 0),
+    vanishing of every complete metric contraction containing N or nabla^m R, strict nilpotency
+    tr(Rop^r) = 0 and Rop^{2k} = 0, concrete smooth-function realization on Delta != 0, exact
+    nabla Lambda nilpotent blowup with c_1 = 0 for all k >= 4, and full k = 4 Riemann, Ricci,
+    scalar curvature S = 0, and non-conformally-flat Weyl tensor
+    W_{2424} = 2 W_{1434} = 2 W_{2334} = 2(F'(rho) - 6 x_2)/Delta^3 nonvanishing on every
+    nonempty open set. The same repository (ProjectiveLO.Paper.Theorems and comparator/) also
+    proves unconditionally six standalone core analytic/algebraic engines of Proposition 1.4 and
+    Sections 2-5 and assembles global Theorem 1.1 and Corollary 1.3 explicitly parameterized by
+    named hypothesis structures isolating external refereed theorems and the smooth
+    pseudo-Riemannian manifold calculus bridge (excluded from the 6-target RegistryChallenge).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.DG
+  msc2020:
+  - 53C50
+  - 53A20
+  - 53B30
+  - 53C22
+sources:
+- title: The projective Lichnerowicz-Obata conjecture holds in every signature
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24884424
+  type: paper
+  location: https://hexagonmath.org/2612.00545
+  relationship: formalizes
+- title: Proof of the projective Lichnerowicz-Obata conjecture
+  authors:
+  - Vladimir S. Matveev
+  id: arXiv:math/0407337
+  type: paper
+  location: https://arxiv.org/abs/math/0407337
+  relationship: background
+  note: >-
+    J. Differential Geom. 75(3), 2007, 459-502. Classical Riemannian resolution of the projective
+    Lichnerowicz-Obata conjecture; also referenced in ExternalLiterature.matveev_2007_definite
+    in the companion 14-target library (not assumed by any target in RegistryChallenge.lean).
+- title: Local normal forms for c-projectively equivalent metrics and proof of the Yano-Obata conjecture in arbitrary signature. Proof of the projective Lichnerowicz conjecture for Lorentzian metrics
+  authors:
+  - Alexey V. Bolsinov
+  - Vladimir S. Matveev
+  - Stefan Rosemann
+  id: arXiv:1510.00275
+  type: paper
+  location: https://arxiv.org/abs/1510.00275
+  relationship: background
+  note: >-
+    Ann. Sci. Ec. Norm. Super. (4) 54(6), 2021, 1465-1540. Classical Lorentzian resolution of the
+    projective Lichnerowicz conjecture motivating the general-signature problem.
+- title: Open problems and questions about geodesics
+  authors:
+  - Keith Burns
+  - Vladimir S. Matveev
+  id: arXiv:1308.5417
+  type: paper
+  location: https://arxiv.org/abs/1308.5417
+  relationship: background
+  note: >-
+    Ergodic Theory Dynam. Systems 41(3), 2021, 641-684, Section 9.2. Survey posing the projective
+    Lichnerowicz-Obata conjecture in general pseudo-Riemannian signatures as an open problem.
+- title: Affine transformations and parallel lightlike vector fields on compact Lorentzian 3-manifolds
+  authors:
+  - Charles Boubel
+  - Pierre Mounoud
+  id: arXiv:1404.1357
+  type: paper
+  location: https://arxiv.org/abs/1404.1357
+  relationship: background
+  note: >-
+    Trans. Amer. Math. Soc. 368(3), 2016, 2223-2262. 3-dimensional Lorentzian Heisenberg
+    nilmanifold construction extended by flat-torus products to all indefinite signatures (p, q)
+    with n = p + q >= 3 in ProjectiveLORegistry.theorem_1_2_sharpness.
+- title: Local normal forms for geodesically equivalent pseudo-Riemannian metrics
+  authors:
+  - Alexey V. Bolsinov
+  - Vladimir S. Matveev
+  id: arXiv:1301.2492
+  type: paper
+  location: https://arxiv.org/abs/1301.2492
+  relationship: background
+  note: >-
+    Trans. Amer. Math. Soc. 367(9), 2015, 6719-6749. Single-block normal form (h_1, L_1) whose
+    all-orders VSI obstruction is formalized in ProjectiveLORegistry.proposition_6_1_vsi_all_orders,
+    proposition_6_1_smooth_base, proposition_6_1_nabla_lambda, and proposition_6_1_k4_weyl.
+status:
+  scope: >-
+    Formalizes in Lean 4.35.0 with Mathlib v4.35.0 all six complete geometric and
+    differential-algebraic Part I theorems of the paper (Theorem 1.2, Proposition 1.5 and Section 7,
+    and Proposition 6.1(1)-(3) including concrete C^infty DiffBase realization), proved
+    unconditionally from Lean's three standard axioms alone (propext, Classical.choice, Quot.sound)
+    with zero custom Lean axioms, zero external hypotheses, and zero sorry in lean/ProjectiveLO/ or
+    lean/RegistrySolution.lean. The self-contained Mathlib-only Palomar challenge
+    (lean/RegistryChallenge.lean, 530 lines / 26.4 KiB, namespace ProjectiveLORegistry) compares
+    strictly these 6 complete Part I theorems against lean/RegistrySolution.lean. In addition, the
+    same repository (lean/ProjectiveLO/Paper/Theorems.lean and comparator/) proves unconditionally
+    six standalone core analytic/algebraic engines of Proposition 1.4 and Sections 2-5 (omitted
+    from RegistryChallenge.lean because they isolate algebraic/ODE/matrix cores rather than full
+    manifold statements) and assembles global Theorem 1.1 and Corollary 1.3 explicitly parameterized
+    by named hypothesis structures ExternalLiterature, SmoothD2Bridge, and Corollary13Context
+    isolating external refereed theorems (Matveev 2007, Matveev 2012, Kiosak-Matveev 2010,
+    Matveev-Mounoud 2010, Kobayashi 1972) and the smooth pseudo-Riemannian manifold bundle/chart
+    bridge. Explicitly not formalized: open Conjectures 7.1 and 7.2 in Section 7 and the abstract
+    smooth pseudo-Riemannian manifold calculus foundations absent from Mathlib 4.35.0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Google Gemini sessions authored the Lean 4 formalization,
+      comparator files, and audit scripts; a separate Google Gemini session independently executed
+      cold builds, kernel replay, comparator verification, and packaging checks; and a separate
+      Google Gemini session independently audited mathematical statement fidelity against the paper.
+      Google Gemini therefore participated in both production and review, using separate independent
+      runs for authoring, machine verification, and final statement-fidelity audit.
+fidelity:
+  divergences: >-
+    All 6 declarations compared in lean/RegistryChallenge.lean vs lean/RegistrySolution.lean
+    (Theorem 1.2, Proposition 1.5 and Section 7, and Proposition 6.1(1)-(3) with smooth base) are
+    100% unconditional with zero external hypotheses. Scope and proof-route precisions documented
+    in lean/WHAT_TO_READ.md and lean/AUDIT_NOTES.md: (1) in Proposition 1.5 (NoncompactModel.lean),
+    warpGamma, Sinjukov compatibility, and L_v nabla are proved for every constant symmetric matrix
+    g_0 (flat base / normal coordinates at a point), and warpSectCurvMixed / warpSectCurvHoriz take
+    the standard warped-product curvature formulas (-f''/f and (K_{g_0} - cos^2 t)/sin^2 t) as
+    definitions, mirroring the paper's citation of standard formulas; (2) in Theorem 1.2
+    (Heisenberg.lean), non-constant sectional curvature is proved on the totally geodesic M^3
+    factor, which immediately rules out constant sectional curvature on M^3 x T^{n-3} for all
+    n >= 3; (3) kernel-checked decide (zero native_decide) is used for the finite k = 4 Ricci
+    (16-entry) and Weyl (256-entry) rational coefficient tables in Proofs/VSIBlock.lean (bridged
+    to the real tensor definitions) and for the single commutator identity
+    gamma3 * gamma2 * gamma3^-1 * gamma2^-1 = gamma1 in Proofs/Heisenberg.lean and
+    RegistrySolution.lean; and (4) outside RegistryChallenge.lean in ProjectiveLO.Paper.Theorems
+    and comparator/, the six Part II declarations formalize standalone algebraic/ODE/matrix cores
+    (not full manifold statements), and global Theorem 1.1 / Corollary 1.3 take explicit named
+    hypothesis structures (ExternalLiterature, SmoothD2Bridge, Corollary13Context), with
+    theorem_1_1_main directly invoking four Part II engine results (lemma_3_1.1,
+    theorem_4_2_and_4_3.2.2.2, section_5_1.2.2.1/.2.2.2.2.2, and section_5_2.2.1).
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    An independent verifier executed cold builds from empty (bash scripts/check.sh building both
+    ProjectiveLO and RegistrySolution, 0 errors, 0 warnings; all mapped declarations strictly on
+    propext, Classical.choice, Quot.sound with 0 private/proof constants in elaborated types),
+    whole-library kernel replay (leanchecker olean replay on all library modules + RegistrySolution,
+    leanexport, 6/6 export checkers accepted: leanchecker, leanchecker-paranoid, lean4lean, bundled
+    nanoda, con-leche, con-ron), a separate standalone nanoda 0.4.32 run on the retained export,
+    6-mode sandboxed lake comparator runs across both lean/comparator.json (6 unconditional Part I
+    Registry targets) and comparator/comparator.json (all 14 library targets) in Standard, 6-kernel
+    --paranoid, and external nanoda 0.4.32 modes (all accepted), and a mutated-definition negative
+    control (properly rejected, exit 1). A separate independent reader audited all 14 mapped
+    declarations, definitions, and verification receipts line-by-line against the v1.00 paper.
+alignment:
+  namespace: ProjectiveLORegistry
+  statements:
+  - source: Theorem 1.2 Sharpness of affine-versus-Killing in every indefinite signature (n >= 3)
+    lean: ProjectiveLORegistry.theorem_1_2_sharpness
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof of free/proper/cocompact Heis_3(Z) deck action, compact connected M^3 x T^{n-3}, explicit Sylvester signature (p, q), unique Koszul Levi-Civita connection, non-Killing affine field K, non-flat curvature R(e_3, e_2)e_2 = 12 pi^2 e_1 at z = 0, and non-constant sectional curvature on the totally geodesic M^3 factor (hence full product).
+  - source: Proposition 1.5 and Section 7 Sharpness of compactness via complete non-affine projective flow and radial length pi/2
+    lean: ProjectiveLORegistry.proposition_1_5_noncompact
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof of global flow on (0, 1), exact signature (p, q), Levi-Civita connection, Sinjukov equation, projective non-affine L_v nabla for every constant symmetric g_0, warped-product sectional curvature formulas for n >= 3 and n = 2, and radial geodesic length pi/2.
+  - source: Proposition 6.1(1) All-orders VSI obstruction for every real Jordan block size k >= 4
+    lean: ProjectiveLORegistry.proposition_6_1_vsi_all_orders
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional differential-algebraic proof of frame brackets, Koszul Levi-Civita connection, weighted coordinate-degree induction on recursive nabla^m R (m >= 0), vanishing of every complete metric contraction containing N or nabla^m R, tr(Rop^r) = 0 (r >= 1), and Rop^{2k} = 0.
+  - source: Proposition 6.1(1)-(2) Concrete smooth-function realization of DiffBase on Omega_F = {Delta != 0}
+    lean: ProjectiveLORegistry.proposition_6_1_smooth_base
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional non-vacuity and analytic realization of DiffBase k R on Omega_F for every k >= 4 and ContDiff R infty F, binding dRho and dY to actual HasDerivAt partial derivatives.
+  - source: Proposition 6.1(2) Exact nabla Lambda nilpotent blowup and vanishing linear coefficient c_1 = 0 for all k >= 4
+    lean: ProjectiveLORegistry.proposition_6_1_nabla_lambda
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof of exact nabla Lambda formula and uniqueness c_1 = 0 in any polynomial expansion in N for all k >= 4.
+  - source: Proposition 6.1(3) Complete k = 4 Riemann, Ricci, scalar curvature S = 0, and non-conformally-flat Weyl tensor
+    lean: ProjectiveLORegistry.proposition_6_1_k4_weyl
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof of exact k = 4 Riemann, complete 16-entry Ricci, S = 0, complete 256-entry trace-free Weyl tensor (using kernel-checked decide on integer/rational coefficient tables bridged to the real tensor definitions, zero native_decide), and nonvanishing of W_{2424} on every nonempty open subset of {Delta != 0}.
