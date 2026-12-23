@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-23 04:14:15 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: abf3b692be4639ad7874d331e2e1c5daec8388c2eee1a408c8f0a09a7c3bae8f
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-23 04:14:09 UTC (signed by DigiCert, serial 0x6F1A2CF3E97CD46B942F5A95B9A0A5FE; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-23 04:14 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981274 at 2026-12-23 04:28:17 UTC (block hash 00000000000000000001b62aac61b452bda937f6c23588d9a92f26a895c3c306; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 abf3b692be4639ad7874d331e2e1c5daec8388c2eee1a408c8f0a09a7c3bae8f) at 2026-12-23 04:14:09 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_projective_lichnerowicz_obata_every_signature_v3_frozen.pdf.tsr certifies Goel_projective_lichnerowicz_obata_every_signature_v3_frozen.pdf (SHA-256 b6dbdf6e44c93ebaf780fdbc8993b92c739384346f7d8ebe32afd249f87eafc7) at 2026-12-23 04:14:09 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 abf3b692be4639ad7874d331e2e1c5daec8388c2eee1a408c8f0a09a7c3bae8f) — Pending Bitcoin confirmation — submitted 2026-12-23 04:14 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_projective_lichnerowicz_obata_every_signature_v3_frozen.pdf.ots certifies Goel_projective_lichnerowicz_obata_every_signature_v3_frozen.pdf (SHA-256 b6dbdf6e44c93ebaf780fdbc8993b92c739384346f7d8ebe32afd249f87eafc7) — Pending Bitcoin confirmation — submitted 2026-12-23 04:14 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 abf3b692be4639ad7874d331e2e1c5daec8388c2eee1a408c8f0a09a7c3bae8f) — Confirmed in Bitcoin block #981274 at 2026-12-23 04:28:17 UTC (block 00000000000000000001b62aac61b452bda937f6c23588d9a92f26a895c3c306).
+- OpenTimestamps (.ots): Goel_projective_lichnerowicz_obata_every_signature_v3_frozen.pdf.ots certifies Goel_projective_lichnerowicz_obata_every_signature_v3_frozen.pdf (SHA-256 b6dbdf6e44c93ebaf780fdbc8993b92c739384346f7d8ebe32afd249f87eafc7) — Confirmed in Bitcoin block #981274 at 2026-12-23 04:28:17 UTC (block 00000000000000000001b62aac61b452bda937f6c23588d9a92f26a895c3c306).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
