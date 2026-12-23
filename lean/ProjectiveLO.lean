@@ -8,3 +8,4 @@ public import ProjectiveLO.Defs.NoncompactModel
 public import ProjectiveLO.Defs.VSIBlock
 public import ProjectiveLO.Paper.Statements
 public import ProjectiveLO.Paper.Theorems
+public import ProjectiveLO.Proofs.PackageExample

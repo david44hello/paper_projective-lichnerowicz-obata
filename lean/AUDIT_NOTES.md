@@ -21,11 +21,12 @@ This note records scope precisions, kernel-checked `decide` disclosures, importe
 3. **Part III global closure (`Defs/GlobalModel.lean`, `Proofs/GlobalClosure.lean`):**
    - `ClosedConnectedManifold` carries `IsNotRoundSphereQuotient : Prop` as an intrinsic field on `M`, so `ExternalLiterature.matveev_2007_definite` applies strictly to closed definite manifolds satisfying `M.IsNotRoundSphereQuotient`.
    - `theorem_1_1_main` directly invokes all four Sections 3--5 engines (including the registered Section 5.1 engine): `lemma_3_1.1`, `theorem_4_2_and_4_3.2.2.2`, `section_5_1.2.2.1`/`.2.2.2.2.2`, and `section_5_2.2.1`.
+   - `Proofs/PackageExample.lean` proves that the inputs `ExternalLiterature`, `SmoothD2Bridge` and `Corollary13Context` hold together for the closed Heisenberg manifold of Theorem 1.2 in signature (2, 1). The bridge input holds there because every projective field on this manifold is affine.
 
 ## 3. Kernel-Checked `decide` & Imported Mathlib Results
 
 - **Zero `native_decide`** anywhere in the repository (enforced by `scripts/audit.py --scan`), and **zero `decide`** in `RegistryChallenge.lean` or `RegistrySolution.lean`.
-- **Kernel-checked `decide` (companion library only):** used in `ProjectiveLO/Proofs/VSIBlock.lean` (lines `1981`--`2022`) for finite integer/rational coefficient tables of the `16` $k = 4$ Ricci entries and `256` $k = 4$ Weyl entries (bridged to real tensor definitions), and in `ProjectiveLO/Proofs/Heisenberg.lean` (line `41`) for `gamma3 * gamma2 * gamma3⁻¹ * gamma2⁻¹ = gamma1`.
+- **Kernel-checked `decide` (companion library only):** used in `ProjectiveLO/Proofs/VSIBlock.lean` (lines `1981`--`2022`) for finite integer/rational coefficient tables of the `16` $k = 4$ Ricci entries and `256` $k = 4$ Weyl entries (bridged to real tensor definitions), and in `ProjectiveLO/Proofs/Heisenberg.lean` (line `41`) for `gamma3 * gamma2 * gamma3⁻¹ * gamma2⁻¹ = gamma1`, and in `ProjectiveLO/Proofs/PackageExample.lean` and line `2180` of `ProjectiveLO/Proofs/VSIBlock.lean` for small numerical facts.
 - **Key imported Mathlib theorems:** `IsCompact.exists_isMaxOn`, Rolle's theorem `exists_deriv_eq_zero`, `IsCoprime`/`Polynomial.aeval`, `ContDiff`/`HasDerivAt`/`Filter.Tendsto`, and (in companion Part I) `intervalIntegral.integral_eq_sub_of_hasDerivAt`, `Real.hasDerivAt_arcsin`, `MvPolynomial.pderiv`, and `AddCircle`/`Quotient` `CompactSpace`/`ConnectedSpace`.
 
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

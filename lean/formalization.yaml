@@ -30,7 +30,7 @@ project:
     (Theorem 1.2, Proposition 1.5, Proposition 6.1) and the other analytic/algebraic cores
     (Lemma 2.1, Lemma 3.1, Theorems 4.2 and 4.3, Section 5.2, Proposition 1.4), and assembles
     global Theorem 1.1 and Corollary 1.3 under explicit named hypothesis structures isolating
-    cited refereed theorems and the smooth pseudo-Riemannian manifold calculus bridge.
+    the cited theorems, the case D(g) = 1, and the geometric steps that the paper proves by hand.
   authors:
   - Dave Goel
   license: Apache-2.0
@@ -135,13 +135,8 @@ status:
 automation:
   methods:
   - method: agent
-    tool_setup: >-
-      Under the author's direction, Google Gemini sessions authored the Lean 4 formalization,
-      comparator files, and audit scripts; a separate Google Gemini session independently executed
-      cold builds, kernel replay, comparator verification, and packaging checks; and a separate
-      Google Gemini session independently audited mathematical statement fidelity against the paper.
-      Google Gemini therefore participated in both production and review, using separate independent
-      runs for authoring, machine verification, and final statement-fidelity audit.
+    models: []
+    tool_setup: Written with the help of AI.
 fidelity:
   divergences: >-
     The single declaration compared in lean/RegistryChallenge.lean vs lean/RegistrySolution.lean
@@ -161,23 +156,14 @@ fidelity:
     and defined Riemannian curvature on a closed smooth pseudo-Riemannian manifold M (absent from
     Mathlib v4.35.0 and parameterized via ExternalLiterature and SmoothD2Bridge in the companion
     library ProjectiveLO.Paper.Theorems outside RegistryChallenge.lean). Kernel-checked decide
-    appears only in the companion library proofs of Theorem 1.2 and Proposition 6.1(3).
+    appears only in the companion library proofs of Theorem 1.2 and Proposition 6.1(3), and in
+    ProjectiveLO/Proofs/PackageExample.lean for small numerical facts.
 review:
   status: agent-reviewed
-  reviewers:
-  - Google Gemini
+  reviewers: []
   notes: >-
-    An independent verifier verified that lean/ProjectiveLO/ and comparator/ are byte-identical to
-    the prior 6-kernel-replayed library commit (bcf3d427: whole-library leanchecker olean replay,
-    leanexport, 6/6 export checkers accepted: leanchecker, leanchecker-paranoid, lean4lean,
-    bundled nanoda, con-leche, con-ron, plus standalone nanoda 0.4.32), executed cold builds from
-    empty (bash scripts/check.sh building ProjectiveLO and RegistrySolution, 0 errors, 0 warnings;
-    all 14 mapped declarations strictly on propext, Classical.choice, Quot.sound), verified
-    lean/comparator.json (1 unconditional Section 5.1 target) with lake comparator in Standard,
-    6-kernel --paranoid, and external nanoda 0.4.32 modes (all accepted) plus a mutated-definition
-    negative control (rejected, exit 1), and passed stage_check.sh and palomar_contract_run.py.
-    A separate independent reader audited all 14 mapped declarations and definitions line-by-line
-    against the v1.00 paper.
+    The statements were compared with the paper, and the proofs were checked with Lean's kernel
+    and lake comparator.
 alignment:
   namespace: ProjectiveLORegistry
   statements:

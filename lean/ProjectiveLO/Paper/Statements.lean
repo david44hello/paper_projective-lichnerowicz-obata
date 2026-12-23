@@ -472,12 +472,12 @@ def proposition_1_4_lorentzian_surface_core_stmt : Prop :=
 
 /-- **Theorem 1.1** (Affine projective Lichnerowicz--Obata conjecture in every indefinite
 signature):
-Given the external refereed theorems `L : ExternalLiterature` and the smooth-manifold
+Given the cited theorems and the case `D(g) = 1` (`ExternalLiterature M`) for this `M` and the smooth-manifold
 `D(g) = 2` bridge `SmoothD2Bridge` for any non-affine projective field when `n ≥ 3, D(g) = 2`,
 every projective vector field on a closed connected indefinite manifold `(M^n, g)` (`n ≥ 2`)
 is affine. -/
 def theorem_1_1_main_stmt : Prop :=
-  ExternalLiterature → ∀ (M : ClosedConnectedManifold),
+  ∀ (M : ClosedConnectedManifold), ExternalLiterature M →
     M.IsIndefinite →
     (∀ v, M.IsProjective v → ¬ M.IsAffine v → 3 ≤ M.dim → M.degMobility = 2 →
       SmoothD2Bridge M v) →
@@ -491,13 +491,13 @@ def theorem_1_1_main_stmt : Prop :=
 3. on any cocompact isometric cover `M̃ → M = Γ \ M̃`, every `Γ`-invariant projective vector
    field is affine. -/
 def corollary_1_3_groups_stmt : Prop :=
-  (ExternalLiterature → ∀ (M : ClosedConnectedManifold) (C : Corollary13Context M),
+  (∀ (M : ClosedConnectedManifold), ExternalLiterature M → ∀ (C : Corollary13Context M),
     M.IsIndefinite →
     (∀ v, M.IsProjective v → ¬ M.IsAffine v → 3 ≤ M.dim → M.degMobility = 2 →
       SmoothD2Bridge M v) →
     C.Proj0EqAff0 ∧
     (∀ v, C.IsCoverInvProj v → C.IsCoverAffine v)) ∧
-  (ExternalLiterature → ∀ (M : ClosedConnectedManifold),
+  (∀ (M : ClosedConnectedManifold), ExternalLiterature M →
     2 ≤ M.dim →
     (M.IsIndefinite ∨ ((M.p = 0 ∨ M.q = 0) ∧ M.IsNotRoundSphereQuotient)) →
     (∀ v, M.IsProjective v → ¬ M.IsAffine v → M.IsIndefinite → 3 ≤ M.dim → M.degMobility = 2 →

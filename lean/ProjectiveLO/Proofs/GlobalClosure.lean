@@ -28,19 +28,19 @@ open ProjectiveLO.Paper
 indefinite signature), executing the full Sections 2–5 deduction from the unconditional
 core engines and the explicit external-literature and smooth-manifold bridge hypotheses. -/
 theorem theorem_1_1_main : theorem_1_1_main_stmt := by
-  intro L M hind hbridge v hv
+  intro M L hind hbridge v hv
   have hdim_ge2 : 2 ≤ M.dim := by
     have h1 := hind.1
     have h2 := hind.2
     unfold ClosedConnectedManifold.dim
     omega
   by_cases hdim2 : M.dim = 2
-  · exact L.matveev_2012_dim2 M hind hdim2 v hv
+  · exact L.matveev_2012_dim2 hind hdim2 v hv
   · have hdim3 : 3 ≤ M.dim := by omega
     by_cases hdeg1 : M.degMobility = 1
-    · exact L.deg_one_affine M hdeg1 v hv
+    · exact L.deg_one_affine hdeg1 v hv
     · by_cases hdeg3 : 3 ≤ M.degMobility
-      · exact L.kiosak_matveev_mounoud_ge3 M hind hdim3 hdeg3 v hv
+      · exact L.kiosak_matveev_mounoud_ge3 hind hdim3 hdeg3 v hv
       · have hdeg2 : M.degMobility = 2 := by
           have hpos := M.degMobility_pos
           omega
@@ -82,21 +82,21 @@ theorem theorem_1_1_main : theorem_1_1_main_stmt := by
           section_5_2_volume_lock_and_hermite_mobius_and_gallot_tanno.2.1
             (M.dim - 1) C Vol (by omega) hVol hvolEq
         obtain ⟨hB0, hsol⟩ := hGT hC_eq
-        exact L.matveev_mounoud_2010_gallot_tanno M B0 hind hdim3 hB0 hsol
+        exact L.matveev_mounoud_2010_gallot_tanno B0 hind hdim3 hB0 hsol
 
 /-- Proof of Corollary 1.3 (identity components `Proj₀ = Aff₀`, general closed manifolds,
 and cocompact isometric covers). -/
 theorem corollary_1_3_groups : corollary_1_3_groups_stmt := by
   constructor
-  · intro L M C hind hbridge
+  · intro M L C hind hbridge
     have hall : ∀ v, M.IsProjective v → M.IsAffine v :=
-      theorem_1_1_main L M hind hbridge
+      theorem_1_1_main M L hind hbridge
     exact ⟨C.kobayashi_lie_alg_to_group hall,
       fun v hv => C.pullback_affine v (hall (C.descend v) (C.descend_proj v hv))⟩
-  · intro L M hdim hcases hbridge v hv
+  · intro M L hdim hcases hbridge v hv
     rcases hcases with hind | ⟨hdef, hnot⟩
-    · exact theorem_1_1_main L M hind
+    · exact theorem_1_1_main M L hind
         (fun w hw hna hd3 hd2 => hbridge w hw hna hind hd3 hd2) v hv
-    · exact L.matveev_2007_definite M hdim hdef hnot v hv
+    · exact L.matveev_2007_definite hdim hdef hnot v hv
 
 end ProjectiveLO.Proofs
